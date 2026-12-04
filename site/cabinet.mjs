@@ -31,6 +31,7 @@ const validationMessages=new Map(Object.entries({
 }));
 const el=id=>document.getElementById(id);
 let owner=null, until=0, epoch=0, pending=false, snapshot=null, active=null, editing=null, ready=false;
+let collection='All';
 let unlockTime=0, wallStart=0, lastActive=0, idleTimer, verifyAction=null;
 const maxTime=2*3600000, idleTime=15*60000;
 const channel=new BroadcastChannel('folio-lock-v1');
@@ -72,12 +73,51 @@ function labelUnlock() {
   el('unlock').disabled=!ready || pending;
 }
 function clearEditor() {
-  editing=null;el('record').reset();el('pictureName').textContent='';el('editorTitle').textContent='Шинэ бичлэг';el('cancelEdit').hidden=true;
+  editing=null;
+  el('record').reset();
+  el('pictureName').textContent='';
+  el('record').hidden=true;
+  el('recordBrowser').hidden=false;
+  el('addRecord').disabled=false;
+  for(const button of el('collections').children)button.disabled=false;
+}
+function openEditor(item){
+  if(!fresh(epoch) || !active)return;
+  clearEditor();
+  editing=item?.id??null;
+  el('kind').value=item?.kind??(collection==='All'?'Note':collection);
+  el('title').value=item?.title??'';
+  el('details').value=item?.body??'';
+  el('editorTitle').textContent=item?'Бичлэг засах':'Шинэ бичлэг';
+  el('recordBrowser').hidden=true;
+  el('record').hidden=false;
+  el('addRecord').disabled=true;
+  for(const button of el('collections').children)button.disabled=true;
+  el('title').focus();
+}
+function maskRecovery(){
+  el('recoveryValue').type='password';
+  el('showRecovery').textContent='Харуулах';
+  el('showRecovery').setAttribute('aria-pressed','false');
+}
+function dismissRecovery(){
+  maskRecovery();
+  el('recoveryValue').value='';
+  el('recoveryPanel').open=false;
+  el('recoveryPanel').hidden=true;
+}
+function setView(rows){
+  el('entries').classList.toggle('rows',rows);
+  el('cards').setAttribute('aria-pressed',String(!rows));
+  el('rows').setAttribute('aria-pressed',String(rows));
 }
 function closeView() {
   epoch++;clearInterval(idleTimer);endVerification();el('idleLock').checked=false;active=null;pending=false;ready=false;snapshot=null;
   clearEditor();el('entries').replaceChildren();el('usage').textContent='';
-  el('recoveryValue').value='';el('recoveryPanel').hidden=true;
+  dismissRecovery();
+  collection='All';el('query').value='';el('empty').hidden=true;
+  el('collections').replaceChildren();el('collectionTitle').textContent='Бүх бичлэг';
+  el('capacity').value=0;setView(false);el('vaultTools').open=false;el('locked').hidden=false;
   el('unlockForm').reset();el('restoreName').textContent='';el('unlocked').hidden=true;el('unlockForm').hidden=false;
   el('save').disabled=false;labelUnlock();tell('');
 }
@@ -100,8 +140,23 @@ function lock(announce=true) {
 channel.onmessage=e=>{if(owner && e.data?.lock===owner)lock(false)};
 el('lock').onclick=()=>lock();
 el('recover').onchange=labelUnlock;el('restore').onchange=labelUnlock;
-el('hideRecovery').onclick=()=>{el('recoveryValue').value='';el('recoveryPanel').hidden=true;};
-el('cancelEdit').onclick=clearEditor;
+el('hideRecovery').onclick=dismissRecovery;
+el('showRecovery').onclick=()=>{
+  if(!active || !fresh(epoch))return;
+  if(el('recoveryValue').type==='text'){maskRecovery();return;}
+  el('recoveryValue').type='text';
+  el('showRecovery').textContent='Нуух';
+  el('showRecovery').setAttribute('aria-pressed','true');
+};
+el('recoveryPanel').ontoggle=()=>{if(!el('recoveryPanel').open)maskRecovery();};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)maskRecovery();});
+el('cancelEdit').onclick=()=>{
+  if(!pending){clearEditor();el('addRecord').focus();}
+};
+el('addRecord').onclick=()=>{if(!pending){endVerification();openEditor(null);}};
+el('cards').onclick=()=>setView(false);
+el('rows').onclick=()=>setView(true);
+el('query').oninput=()=>{endVerification();renderItems();};
 
 async function operate(fn) {
   if(pending || !fresh(epoch))return;
@@ -134,18 +189,51 @@ el('unlockForm').onsubmit=e=>{
     if(previous===null)await writeVault(id,null,text,()=>fresh(n));
     if(!fresh(n))return;
     active=current;unlockTime=lastActive=performance.now();wallStart=Date.now();idleTimer=setInterval(activity,1000);snapshot=text;el('unlockForm').reset();el('restoreName').textContent='';el('unlockForm').hidden=true;el('unlocked').hidden=false;
-    el('recoveryValue').value=code;el('recoveryPanel').hidden=!code;renderItems();tell('Сан нээгдлээ.');
+    el('recoveryValue').value=code;el('recoveryPanel').hidden=!code;el('locked').hidden=true;
+    buildCollections();renderItems();tell('Сан нээгдлээ.');
   });
 };
 function makeButton(label,click) {
   const b=document.createElement('button');b.className='secondary';b.type='button';b.textContent=label;b.onclick=click;return b;
 }
+function buildCollections(){
+  const nav=el('collections');
+  nav.replaceChildren();
+  for(const [kind,label] of Object.entries({All:'Бүх бичлэг',...categoryNames})){
+    const button=document.createElement('button'), count=document.createElement('span');
+    button.type='button';button.className='collection';button.dataset.kind=kind;
+    count.className='count';button.append(label,count);
+    button.onclick=()=>{
+      if(!active || pending)return;
+      collection=kind;endVerification();renderItems();
+    };
+    nav.append(button);
+  }
+}
 function renderItems() {
+  if(!active || !fresh(epoch))return;
   const list=el('entries');list.replaceChildren();
-  el('usage').textContent=active.items.length+' / 50 бичлэг · '+(byteSize(snapshot)/1024**2).toFixed(2)+' / 10 МиБ ашигласан';
-  for(const item of active.items){
+  const items=active.items;
+  for(const button of el('collections').children){
+    const kind=button.dataset.kind;
+    button.lastElementChild.textContent=kind==='All'?items.length:items.filter(item=>item.kind===kind).length;
+    button.setAttribute('aria-pressed',String(kind===collection));
+  }
+  el('collectionTitle').textContent=categoryNames[collection]??'Бүх бичлэг';
+  el('usage').textContent=items.length+' / 50 бичлэг · '+(byteSize(snapshot)/1024**2).toFixed(2)+' / 10 МиБ ашигласан';
+  el('capacity').value=items.length;
+  const query=el('query').value.trim().toLocaleLowerCase('mn');
+  const visible=items.filter(item=>(collection==='All' || item.kind===collection) &&
+    item.title.toLocaleLowerCase('mn').includes(query));
+  el('empty').hidden=visible.length>0;
+  el('empty').textContent=query?'Тохирох бичлэг олдсонгүй.':collection==='All'?'Сан хоосон байна. Эхний бичлэгээ нэмнэ үү.':'Энэ ангилалд бичлэг алга.';
+  for(const item of visible){
     const li=document.createElement('li'), details=document.createElement('details'), summary=document.createElement('summary');
-    summary.textContent=item.title+' · '+categoryNames[item.kind];details.append(summary);
+    li.dataset.kind=item.kind;
+    const kind=document.createElement('span'),title=document.createElement('span');
+    kind.className='type';kind.textContent=categoryNames[item.kind];
+    title.className='recordTitle';title.textContent=item.title;
+    summary.append(kind,title);details.append(summary);
     const body=document.createElement('p');
     const pic=item.photo?document.createElement('img'):null;
     if(pic)pic.alt=item.title+' — зураг';
@@ -158,11 +246,7 @@ function renderItems() {
     details.append(body);
     if(pic){if(item.kind!=='Login')pic.src=item.photo;details.append(pic);}
     const bar=document.createElement('div');bar.className='tools';
-    const edit=()=>{
-      if(!fresh(epoch))return;
-      clearEditor();editing=item.id;el('kind').value=item.kind;el('title').value=item.title;el('details').value=item.body;
-      el('editorTitle').textContent='Бичлэг засах';el('cancelEdit').hidden=false;el('title').focus();
-    };
+    const edit=()=>openEditor(item);
     bar.append(makeButton('Засах',()=>item.kind==='Login'?verifyFirst('Засахын тулд сангийн нууц хэллэгээ оруулна уу',edit):(!pending && edit())),makeButton('Устгах',()=>{
       if(!pending && fresh(epoch) && confirm('Энэ бичлэгийг төхөөрөмжөөс устгах уу? Өмнө татсан нөөц файлд хуулбар нь үлдэнэ.'))
         operate(n=>saveItems(active.items.filter(record=>record.id!==item.id),n));
@@ -176,7 +260,12 @@ async function saveItems(items,n) {
   if(!fresh(n))return;
   await writeVault(id,previous,next,()=>fresh(n));
   if(!fresh(n))return;
-  snapshot=next;active.items=items;clearEditor();renderItems();tell('Төхөөрөмжид хадгаллаа.');
+  snapshot=next;active.items=items;
+  if(!el('record').hidden){
+    if(collection!=='All')collection=el('kind').value;
+    el('query').value='';
+  }
+  clearEditor();renderItems();tell('Төхөөрөмжид хадгаллаа.');el('addRecord').focus();
 }
 el('record').onsubmit=e=>{
   e.preventDefault();operate(async n=>{

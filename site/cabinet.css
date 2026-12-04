@@ -1,23 +1,135 @@
-.workspace{max-width:720px;margin:0 auto 4rem;padding:1rem clamp(1rem,4vw,3rem);overflow-wrap:anywhere}
-body:has(#signed:not([hidden])) .cover{display:none}
-body:has(#signed:not([hidden])) main{display:block;max-width:720px;padding:1.5rem clamp(1rem,4vw,3rem) 0}
-body:has(#signed:not([hidden])) main h2,body:has(#signed:not([hidden])) main #intro{display:none}
-body:has(#signed:not([hidden])) aside{margin:.5rem 0 1rem}
-#signed,.tools{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
-#signed{justify-content:space-between}
-.check{display:flex;align-items:center;gap:.65rem}.check input{width:1.15rem;min-height:1.15rem}
-#restoreOptions,#recoveryPanel{display:grid;gap:.6rem}
-#recoveryPanel{padding:1rem;background:#f4eed7;border-radius:8px;margin:1rem 0}
-#usage,.hint{font-variant-numeric:tabular-nums}
-#entries{list-style:none;padding:0}#entries li{border-top:1px solid var(--line);padding:.8rem 0}
-#entries summary{cursor:pointer;padding:.4rem 0;font-weight:650}#entries p{white-space:pre-wrap}
-#entries img{display:block;max-width:100%;max-height:260px;margin:.7rem 0}
-#record{border-top:1px solid var(--line);padding-top:1rem}h3{margin:.4rem 0}
-textarea,select{font:inherit;padding:.7rem;border:1px solid #aeb3a1;border-radius:6px;background:#fffefb;color:var(--ink)}
-#record .primary{margin:0}#vaultStatus:empty{display:none}
-.appTitle{font-weight:650;font-size:1.1rem}#welcome{display:block;max-width:32rem;padding:clamp(1.5rem,5vw,4rem) 1.25rem}
-#heading{font-size:clamp(2.2rem,6vw,3rem);letter-spacing:-.02em}
-#passwordRow{display:grid;gap:.5rem}.passwordField{display:flex;align-items:center;background:#fffefb;border:1px solid #aeb3a1;border-radius:6px}.passwordField input{border:0;background:transparent}.passwordField button,.textButton{border:0;background:transparent;color:var(--blue);padding:.65rem;font:inherit}
-.textButton{margin-top:.4rem;padding-left:0;text-decoration:underline}#profile{margin-top:1rem}#profile summary{cursor:pointer}#handleForm{padding-top:.6rem}
-.picker{position:relative;display:flex;align-items:center;gap:.5rem;border:1px solid var(--line);border-radius:6px;padding:.65rem;cursor:pointer;min-width:0}.picker input{opacity:0;position:absolute;inset:0;cursor:pointer}.picker:focus-within{outline:2px solid var(--blue)}.fileName{color:var(--muted);font-weight:400;overflow-wrap:anywhere}
-body:has(#signed:not([hidden])) #heading{display:none}#signed{flex-wrap:wrap}#status:empty{display:none}
+:root {
+  --sheet: #fffef9;
+  --edge: #d8d9cd;
+  --sage: #e0e7da;
+  --gutter: clamp(18px, 4vw, 64px);
+}
+body { min-height: 100vh; }
+button, summary, select { color: inherit; }
+button, summary { -webkit-tap-highlight-color: transparent; }
+button:hover:not(:disabled), summary:hover { filter: brightness(.96); }
+:focus-visible { outline: 3px solid #5063c7; outline-offset: 3px; }
+h1, h2, h3, p { overflow-wrap: anywhere; }
+.masthead { min-height: 65px; justify-content: space-between; padding: 10px var(--gutter); background: var(--sheet); }
+.appTitle { font: 600 22px/1.2 var(--serif); letter-spacing: -.035em; }
+#welcome { display: block; max-width: 32rem; padding: clamp(36px,7vw,96px) 20px; }
+#heading, .unlockCard h1 { font-size: clamp(38px,5vw,52px); letter-spacing: -.045em; }
+#signed { position: relative; z-index: 2; }
+summary { cursor: pointer; }
+#accountMenu > summary, #vaultTools > summary, #recoveryPanel > summary { padding: 11px 12px; font-size: 14px; font-weight: 600; }
+#accountMenu > summary { border: 1px solid var(--edge); border-radius: 7px; }
+.accountMenuPanel {
+  width: min(350px, calc(100vw - 36px)); position: absolute; right: 0; top: calc(100% + 8px);
+  padding: 20px; background: var(--sheet); border: 1px solid var(--edge); border-radius: 12px;
+  box-shadow: 0 12px 30px #2427211c; max-height: 75vh; overflow: auto;
+}
+#identity { margin: 0 0 12px; font-weight: 650; }
+#profile { margin: 12px 0; font-size: 14px; }
+#handleForm { padding-top: 12px; }
+#passwordRow, #restoreOptions, .settingsBody, .recoveryBody { display: grid; gap: 9px; }
+.passwordField { display: flex; align-items: center; background: var(--sheet); border: 1px solid #aeb3a1; border-radius: 7px; min-width: 0; }
+.passwordField input { border: 0; background: transparent; }
+.passwordField button, .textButton { border: 0; background: transparent; color: var(--blue); padding: .65rem; font: inherit; }
+.textButton { margin-top: .4rem; padding-left: 0; text-decoration: underline; }
+.notice:empty { display: none; }
+.workspace { display: block; max-width: 1530px; margin: auto; padding: 0 var(--gutter) 64px; }
+#vaultStatus { margin: 12px 0; }
+.unlockCard { max-width: 32rem; margin: clamp(30px,7vh,80px) auto; padding: clamp(20px,3vw,34px); border: 1px solid var(--edge); border-radius: 14px; background: var(--sheet); }
+.unlockCard h1 { margin-bottom: 25px; }
+.shell { display: grid; grid-template-columns: minmax(180px,230px) minmax(0,1fr); gap: clamp(26px,5vw,75px); }
+.rail { padding: 34px 20px 0 0; border-right: 1px solid var(--edge); }
+.rail h2 { font: 650 14px/1.4 var(--sans); letter-spacing: .01em; color: var(--muted); margin: 1px 11px 12px; }
+#collections { display: grid; gap: 3px; }
+.collection { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 7px 10px; font: 500 14px/1.3 var(--sans); text-align: left; border: 1px solid transparent; border-radius: 6px; background: transparent; }
+.collection[aria-pressed=true] { color: #283783; background: #e7e9f5; border-color: #d4d8ef; font-weight: 650; }
+.collection .count { margin-left: auto; color: #555b54; font: 12px var(--mono); }
+.railActions { display: grid; gap: 8px; margin-top: 26px; border-top: 1px solid var(--edge); padding-top: 19px; }
+#vaultTools { min-width: 0; }
+.settingsBody { margin-top: 5px; font-size: 14px; }
+.library { min-width: 0; padding-top: 26px; }
+.libraryHead, .libraryToolbar, .tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.libraryHead h1 { font-size: clamp(40px,4.5vw,66px); letter-spacing: -.05em; }
+.addItem { margin: 0; white-space: nowrap; }
+.addItem span { margin-right: 3px; }
+.storageCard {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; overflow: hidden;
+  position: relative; isolation: isolate; min-height: 142px; margin: 23px 0 20px; padding: 22px clamp(16px,3vw,36px);
+  background: var(--sage); border: 1px solid #c4d0be; border-radius: 12px;
+}
+.storageCard h2 { font: 500 clamp(24px,2.6vw,36px)/1.12 var(--serif); letter-spacing: -.035em; }
+#usage { margin: 8px 0; font-size: 13px; color: #404c3d; font-variant-numeric: tabular-nums; }
+#capacity { display: block; width: min(210px,100%); height: 7px; }
+#capacity::-webkit-meter-bar { background: #bac8b6; border: 0; height: 5px; }
+#capacity::-webkit-meter-optimum-value { background: #4b674c; }
+.folderArt { position: relative; width: clamp(100px,22vw,243px); min-width: 80px; height: 100px; flex-shrink: 0; background: radial-gradient(#bbc8b5 1px,transparent 1px) 0 0 / 8px 8px; }
+.folderArt i, .folderArt b, .folderArt span { position: absolute; left: 16%; width: 66%; bottom: 5%; border-radius: 4px; }
+.folderArt i { height: 56%; transform: rotate(-9deg); background: #ba876b; border: 1px solid #ae7e62; }
+.folderArt i::before { content: ""; position: absolute; top: -7px; left: -1px; width: 43%; height: 8px; background: #ba876b; border-radius: 4px 4px 0 0; }
+.folderArt b { width: 44%; height: 75%; left: 32%; bottom: 12%; transform: rotate(8deg); background: repeating-linear-gradient(#fff9e8 0 9px,#e5dfc9 9px 10px); border: 1px solid #c9bea8; box-shadow: 2px 3px 2px #3c4a3620; }
+.folderArt span { height: 34%; transform: rotate(-5deg); background: #e6b290; border: 1px solid #b88870; }
+#recoveryPanel, #verification, #record { border-radius: 9px; border: 1px solid var(--edge); padding: 18px; margin: 14px 0; background: var(--sheet); }
+#recoveryPanel { background: #f8f0d9; border-color: #e0d4af; padding: 0; }
+.recoveryBody { padding: 0 14px 14px; max-width: 40rem; }
+#verification { border-color: #aeb5d7; }
+.libraryToolbar { margin: 21px 0 13px; }
+.libraryToolbar h2, #editorTitle { font: 500 clamp(25px,2.5vw,34px)/1.2 var(--serif); letter-spacing: -.04em; margin: 0; }
+.views { display: inline-flex; padding: 3px; gap: 2px; border-radius: 7px; background: #eae9e0; }
+.views button { border: 0; border-radius: 5px; padding: 7px 11px; background: transparent; font-size: 13px; }
+.views [aria-pressed=true] { background: var(--sheet); color: var(--blue); box-shadow: 0 1px 3px #22251d26; }
+.searchField { display: flex; align-items: center; gap: 7px; background: var(--sheet); border: 1px solid var(--edge); border-radius: 7px; padding-left: 15px; }
+.searchField input { background: transparent; border: 0; font-weight: 400; min-height: 43px; }
+.lens { display: inline-block; width: 14px; height: 14px; border: 1.5px solid #666d60; border-radius: 50%; position: relative; flex-shrink: 0; }
+.lens::after { content: ""; position: absolute; width: 7px; height: 1.5px; background: #666d60; right: -5px; bottom: -2px; transform: rotate(45deg); }
+#entries { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,215px),1fr)); list-style: none; padding: 0; margin: 17px 0; gap: 13px; align-items: start; }
+#entries li { border: 1px solid var(--edge); border-top: 3px solid var(--accent,#b4b893); background: var(--sheet); border-radius: 8px; overflow-wrap: anywhere; min-width: 0; }
+#entries li[data-kind=Receipt] { --accent: #c48767; }
+#entries li[data-kind=Note] { --accent: #bdac63; }
+#entries li[data-kind=Contact] { --accent: #849a79; }
+#entries li[data-kind=Login] { --accent: #9595be; }
+#entries li[data-kind=Photo] { --accent: #82a5b0; }
+#entries summary { list-style: none; display: grid; gap: 11px; position: relative; padding: 17px 30px 17px 16px; }
+#entries summary::after { content: "⌄"; color: var(--muted); position: absolute; right: 13px; top: 14px; }
+#entries details[open] summary::after { transform: rotate(180deg); }
+#entries .type { color: var(--muted); font: 550 12px/1.3 var(--sans); }
+#entries .recordTitle { font: 550 20px/1.2 var(--serif); }
+#entries details > :not(summary) { margin: 0 16px 13px; }
+#entries p { white-space: pre-wrap; }
+#entries p:empty, #entries img:not([src]) { display: none; }
+#entries img { display: block; max-width: calc(100% - 32px); max-height: 260px; }
+#entries .tools, #record .tools, #verification .tools { justify-content: flex-start; }
+#entries .secondary { font-size: 13px; padding: 6px 10px; min-height: 38px; }
+#entries.rows { grid-template-columns: 1fr; gap: 5px; }
+#entries.rows summary { grid-template-columns: minmax(80px,140px) 1fr; align-items: center; }
+#empty { text-align: center; padding: 25px 12px; border: 1px dashed var(--edge); border-radius: 9px; color: var(--muted); }
+#record { max-width: 44rem; padding: clamp(16px,3vw,30px); }
+#editorTitle { margin-bottom: 8px; }
+#record .primary, #verification .primary { margin: 0; }
+.check { display: flex; align-items: center; gap: .65rem; }
+.check input { width: 1.15rem; min-width: 1.15rem; min-height: 1.15rem; margin: 0; }
+textarea, select { font: inherit; max-width: 100%; padding: .7rem; border: 1px solid #aeb3a1; border-radius: 6px; background: var(--sheet); color: var(--ink); }
+textarea { resize: vertical; }
+.picker { position: relative; display: flex; align-items: center; gap: .5rem; border: 1px solid var(--edge); border-radius: 6px; padding: .65rem; cursor: pointer; min-width: 0; }
+.picker input { opacity: 0; position: absolute; inset: 0; cursor: pointer; }
+.picker:focus-within { outline: 2px solid var(--blue); }
+.fileName { color: var(--muted); font-weight: 400; overflow-wrap: anywhere; }
+@media(max-width: 760px) {
+  .shell { display: block; }
+  .rail { border: 0; border-bottom: 1px solid var(--edge); padding: 14px 0 12px; }
+  .rail h2 { margin: 0 0 6px; }
+  #collections { display: flex; gap: 5px; overflow: auto; padding: 4px; }
+  .collection { white-space: nowrap; flex: none; border-color: var(--edge); }
+  .railActions { display: flex; flex-wrap: wrap; align-items: start; gap: 5px; padding: 0; margin: 8px 0 0; border: 0; }
+  .railActions > button { min-height: 40px; padding: 6px 12px; }
+  #vaultTools[open] { flex: 1 1 100%; }
+  .library { padding-top: 18px; }
+  .libraryHead { gap: 8px; }
+  .libraryHead h1 { font-size: 38px; }
+  .storageCard { margin: 16px 0; min-height: 108px; padding: 14px; }
+  .folderArt { width: 88px; height: 73px; }
+  .addItem { padding: 8px 11px; min-height: 42px; font-size: 14px; }
+  #entries { grid-template-columns: repeat(auto-fill,minmax(min(100%,175px),1fr)); }
+}
+@media(max-width: 380px) {
+  .folderArt { width: 66px; min-width: 60px; }
+  .libraryHead h1 { font-size: 33px; }
+}

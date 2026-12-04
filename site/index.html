@@ -1,27 +1,94 @@
 <!doctype html>
-<html lang="mn"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><title>Хувийн сан</title>
-<link rel="icon" href="data:,"><link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./cabinet.css"><script type="module" src="./auth.mjs"></script>
-</head><body>
-<header><span class="appTitle">Хувийн сан</span></header>
-<main id="welcome"><section class="account" aria-label="Бүртгэл"><div class="accountInner">
-<h1 id="heading">Нэвтрэх</h1><p id="intro" class="muted"></p>
-<form id="accountForm">
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Хувийн сан</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./cabinet.css">
+  <script type="module" src="./auth.mjs"></script>
+</head>
+<body>
+<header class="masthead">
+  <span class="appTitle">Хувийн сан</span>
+  <div id="signed" hidden>
+    <details id="accountMenu">
+      <summary>Миний бүртгэл</summary>
+      <div class="accountMenuPanel">
+        <p id="identity"></p>
+        <details id="profile" hidden><summary id="profileTitle">Нэвтрэх нэр тохируулах</summary><form id="handleForm"><label for="handle">Хэрэглэгчийн нэр</label><input id="handle" autocapitalize="none" spellcheck="false" maxlength="32" required><p class="hint">3–32 тэмдэгт оруулна уу. Монгол, латин үсэг, тоо болон доогуур зураас ашиглаж болно.</p><p id="nameScope" class="hint"></p><button class="secondary">Нэр хадгалах</button></form></details>
+        <div id="manageHandle"></div>
+        <p class="notice" id="accountStatus" role="status"></p>
+        <button id="signOut" class="secondary">Гарах</button>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="welcome">
+  <section class="account" aria-labelledby="heading">
+    <h1 id="heading">Нэвтрэх</h1>
+    <p id="intro" class="muted"></p>
+    <form id="accountForm">
 <label for="identifier" id="identifierLabel">Хэрэглэгчийн нэр эсвэл имэйл</label>
 <input id="identifier" type="text" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" required>
 <div id="passwordRow"><label for="password">Нууц үг</label><div class="passwordField"><input id="password" type="password" name="password" autocomplete="current-password" maxlength="256" required><button id="showPassword" type="button" aria-pressed="false">Харуулах</button></div></div>
 <button id="submit" class="primary">Нэвтрэх</button></form>
 <button type="button" class="textButton" id="forgot">Нууц үгээ мартсан уу?</button>
-<div id="signed" hidden><p id="identity"></p><button id="signOut" class="secondary">Гарах</button></div>
-<button type="button" class="textButton" id="forgetHandle" hidden>Энэ төхөөрөмжид хадгалсан нэрийг арилгах</button>
-<details id="profile" hidden><summary id="profileTitle">Нэвтрэх нэр тохируулах</summary><form id="handleForm"><label for="handle">Хэрэглэгчийн нэр</label><input id="handle" autocapitalize="none" spellcheck="false" maxlength="32" required><p class="hint">3–32 тэмдэгт оруулна уу. Монгол, латин үсэг, тоо болон доогуур зураас ашиглаж болно.</p><p id="nameScope" class="hint"></p><button class="secondary">Нэр хадгалах</button></form></details>
-<p id="inviteHelp" class="hint">Шинээр бүртгүүлэх бол админаас хувийн урилга авна уу.</p>
+    <div id="signinHandle"><button type="button" class="textButton" id="forgetHandle" hidden>Энэ төхөөрөмжид хадгалсан нэрийг арилгах</button></div>
+    <p id="inviteHelp" class="hint">Шинээр бүртгүүлэх бол админаас хувийн урилга авна уу.</p>
 <p class="notice" id="status" role="status"></p>
-</div></section></main>
-<section class="workspace" id="cabinet" hidden aria-labelledby="cabTitle"><h2 id="cabTitle">Миний сан</h2><p class="notice" id="vaultStatus" role="status"></p>
-<form id="unlockForm" autocomplete="off"><label for="secret">Сангийн нууц хэллэг</label><input id="secret" type="password" maxlength="256" required autocomplete="off"><label class="check"><input id="recover" type="checkbox"> Сэргээх код ашиглах</label><div id="restoreOptions"><label for="restore">Нөөцөөс сэргээх (заавал биш)</label><label class="picker"><span>Файл сонгох</span><span id="restoreName" class="fileName"></span><input id="restore" type="file" accept=".folio,application/json" aria-label="Файл сонгох"></label><p class="hint">Шинэ сандаа 16-аас доошгүй тэмдэгттэй нууц хэллэг сонгоно уу. Нэвтрэх нууц үгээсээ өөр хэллэг ашиглаарай.</p></div><button class="primary" id="unlock">Сангаа нээх</button></form>
-<div id="unlocked" hidden><div class="tools"><button id="lock" class="secondary">Түгжих</button><button id="export" class="secondary">Шифрлэсэн нөөц татах</button></div><div id="recoveryPanel" hidden><label for="recoveryValue">Сэргээх кодоо нөөц файлаасаа тусад нь хадгалаарай</label><input id="recoveryValue" readonly autocomplete="off"><button class="secondary" id="hideRecovery">Кодоо хадгаллаа</button></div>
-<label class="check"><input id="idleLock" type="checkbox"> 15 минут ашиглаагүй үед түгжих</label>
-<form id="verification" hidden autocomplete="off"><label for="verifySecret" id="verifyTitle"></label><input id="verifySecret" type="password" maxlength="256" autocomplete="off" required><label class="check"><input type="checkbox" id="verifyRecovery"> Сэргээх код ашиглах</label><div class="tools"><button class="primary" id="verifySubmit">Баталгаажуулах</button><button type="button" id="verifyCancel" class="secondary">Болих</button></div></form><p id="usage"></p><ul id="entries"></ul><form id="record" autocomplete="off"><h3 id="editorTitle">Шинэ бичлэг</h3><label for="kind">Төрөл</label><select id="kind"><option value="Note">Тэмдэглэл</option><option value="Receipt">Баримт</option><option value="Contact">Холбоо барих хүн</option><option value="Login">Нэвтрэх мэдээлэл</option><option value="Photo">Зураг</option></select><label for="title">Гарчиг</label><input id="title" required maxlength="160" spellcheck="false"><label for="details">Дэлгэрэнгүй</label><textarea id="details" maxlength="4096" rows="4" spellcheck="false"></textarea><label for="picture">Зураг нэмэх эсвэл солих</label><label class="picker"><span>Файл сонгох</span><span id="pictureName" class="fileName"></span><input type="file" id="picture" accept="image/png,image/jpeg" aria-label="Файл сонгох"></label><p class="hint">JPEG эсвэл PNG зураг сонгоно уу (2 МиБ хүртэл). Багасгасан хувийг санд хадгална.</p><div class="tools"><button class="primary" id="save">Хадгалах</button><button type="button" class="secondary" id="cancelEdit" hidden>Болих</button></div></form></div></section>
-</body></html>
+  </section>
+</main>
+<main class="workspace" id="cabinet" hidden aria-label="Миний сан">
+  <p class="notice" id="vaultStatus" role="status"></p>
+  <div class="unlockCard" id="locked">
+    <h1>Миний сан</h1>
+    <form id="unlockForm" autocomplete="off"><label for="secret">Сангийн нууц хэллэг</label><input id="secret" type="password" maxlength="256" required autocomplete="off"><label class="check"><input id="recover" type="checkbox"> Сэргээх код ашиглах</label><div id="restoreOptions"><label for="restore">Нөөцөөс сэргээх (заавал биш)</label><label class="picker"><span>Файл сонгох</span><span id="restoreName" class="fileName"></span><input id="restore" type="file" accept=".folio,application/json" aria-label="Файл сонгох"></label><p class="hint">Шинэ сандаа 16-аас доошгүй тэмдэгттэй нууц хэллэг сонгоно уу. Нэвтрэх нууц үгээсээ өөр хэллэг ашиглаарай.</p></div><button class="primary" id="unlock">Сангаа нээх</button></form>
+  </div>
+  <div id="unlocked" class="shell" hidden>
+    <nav class="rail" aria-label="Сангийн ангилал">
+      <h2>Ангилал</h2>
+      <div id="collections"></div>
+      <div class="railActions">
+        <button type="button" id="lock" class="secondary">Түгжих</button>
+        <details id="vaultTools">
+          <summary>Сангийн тохиргоо</summary>
+          <div class="settingsBody">
+            <button id="export" class="secondary">Шифрлэсэн нөөц татах</button>
+            <label class="check"><input id="idleLock" type="checkbox"> 15 минут ашиглаагүй үед түгжих</label>
+          </div>
+        </details>
+      </div>
+    </nav>
+    <section class="library" aria-labelledby="cabTitle">
+      <div class="libraryHead"><h1 id="cabTitle">Миний сан</h1><button type="button" class="primary addItem" id="addRecord"><span aria-hidden="true">＋</span> Бичлэг нэмэх</button></div>
+      <div class="storageCard">
+        <div><h2>Сангийн багтаамж</h2><p id="usage"></p><meter id="capacity" min="0" max="50" value="0" aria-label="Бичлэгийн тоо"></meter></div>
+        <div class="folderArt" aria-hidden="true"><i></i><b></b><span></span></div>
+      </div>
+      <details id="recoveryPanel" hidden>
+        <summary>Сэргээх кодоо хадгалах</summary>
+        <div class="recoveryBody"><label for="recoveryValue">Сэргээх кодоо нөөц файлаасаа тусад нь хадгалаарай</label>
+          <div class="passwordField"><input id="recoveryValue" type="password" readonly autocomplete="off" spellcheck="false"><button type="button" id="showRecovery" aria-pressed="false">Харуулах</button></div>
+          <button class="secondary" id="hideRecovery">Кодоо хадгаллаа</button>
+        </div>
+      </details>
+      <form id="verification" hidden autocomplete="off"><label for="verifySecret" id="verifyTitle"></label><input id="verifySecret" type="password" maxlength="256" autocomplete="off" required><label class="check"><input type="checkbox" id="verifyRecovery"> Сэргээх код ашиглах</label><div class="tools"><button class="primary" id="verifySubmit">Баталгаажуулах</button><button type="button" id="verifyCancel" class="secondary">Болих</button></div></form>
+      <form id="record" aria-labelledby="editorTitle" autocomplete="off" hidden><h3 id="editorTitle">Шинэ бичлэг</h3><label for="kind">Төрөл</label><select id="kind"><option value="Note">Тэмдэглэл</option><option value="Receipt">Баримт</option><option value="Contact">Холбоо барих хүн</option><option value="Login">Нэвтрэх мэдээлэл</option><option value="Photo">Зураг</option></select><label for="title">Гарчиг</label><input id="title" required maxlength="160" spellcheck="false"><label for="details">Дэлгэрэнгүй</label><textarea id="details" maxlength="4096" rows="4" spellcheck="false"></textarea><label for="picture">Зураг нэмэх эсвэл солих</label><label class="picker"><span>Файл сонгох</span><span id="pictureName" class="fileName"></span><input type="file" id="picture" accept="image/png,image/jpeg" aria-label="Файл сонгох"></label><p class="hint">JPEG эсвэл PNG зураг сонгоно уу (2 МиБ хүртэл). Багасгасан хувийг санд хадгална.</p><div class="tools"><button class="primary" id="save">Хадгалах</button><button type="button" class="secondary" id="cancelEdit">Болих</button></div></form>
+      <div id="recordBrowser">
+      <div class="libraryToolbar">
+        <h2 id="collectionTitle">Бүх бичлэг</h2>
+        <div class="views" role="group" aria-label="Харагдац"><button id="cards" type="button" aria-pressed="true">Карт</button><button id="rows" type="button" aria-pressed="false">Жагсаалт</button></div>
+      </div>
+      <label class="searchField"><span class="lens" aria-hidden="true"></span><input id="query" type="search" aria-label="Гарчгаар хайх" placeholder="Гарчгаар хайх" autocomplete="off" spellcheck="false"></label>
+      <p id="empty" hidden></p>
+      <ul id="entries" aria-labelledby="collectionTitle"></ul>
+      </div>
+
+    </section>
+  </div>
+</main>
+</body>
+</html>

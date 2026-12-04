@@ -28,7 +28,13 @@ function rememberLimit(error,action){
   try{sessionStorage.setItem(retryKey(action),String(until));}catch{}
 }
 function retryTime(ms){return new Intl.DateTimeFormat('mn-MN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(ms);}
-function say(message, error=false){el('status').textContent=message;el('status').classList.toggle('error',error);}
+function say(message, error=false){
+  const target=session && mode!=='reset'?'accountStatus':'status';
+  for(const id of ['status','accountStatus']){
+    el(id).textContent=id===target?message:'';
+    el(id).classList.toggle('error',id===target && error);
+  }
+}
 const localNameKey='folio.account.device-name.v1';
 let globalNames=false;
 function deviceName(){
@@ -56,6 +62,9 @@ function render(){
   el('submit').textContent=busy?'Түр хүлээнэ үү…':setup?'Нууц үг хадгалах':'Нэвтрэх';
   el('identity').textContent=signed?session.email:'';
   el('inviteHelp').hidden=signed||setup;
+  el('welcome').hidden=signed;
+  const handleHost=el(signed?'manageHandle':'signinHandle');
+  if(el('forgetHandle').parentElement!==handleHost)handleHost.append(el('forgetHandle'));
   el('signed').hidden=!signed;el('profile').hidden=!signed;
   el('accountForm').hidden=signed;el('forgot').hidden=signed||mode!=='signin';
   for(const id of ['submit','identifier','password','showPassword','forgot'])el(id).disabled=busy;
@@ -70,7 +79,7 @@ function render(){
 function hidePassword(){el('password').type='password';el('showPassword').textContent='Харуулах';el('showPassword').setAttribute('aria-pressed','false');}
 function clear(){
   generation++;clearTimeout(expiry);privateLink=null;session=null;mode='signin';setAccount(null,0);
-  el('accountForm').reset();el('handleForm').reset();el('profile').open=false;hidePassword();render();
+  el('accountForm').reset();el('handleForm').reset();el('profile').open=false;el('accountMenu').open=false;say('');hidePassword();render();
 }
 async function api(path,{body,method,token}={}){
   const headers={apikey:publicKey};if(token)headers.Authorization='Bearer '+token;
@@ -155,6 +164,15 @@ async function callback(code,failed){
   }catch{say('Холбоос хүчингүй эсвэл хугацаа нь дууссан байна. Шинэ холбоос хүсээд энэ хөтчөөр нээнэ үү.',true);}
   finally{busy=false;render();}
 }
+document.addEventListener('pointerdown',event=>{
+  if(!el('accountMenu').contains(event.target))el('accountMenu').open=false;
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && el('accountMenu').open){
+    el('accountMenu').open=false;
+    el('accountMenu').querySelector('summary').focus();
+  }
+});
 el('handleForm').onsubmit=async e=>{
   e.preventDefault();expires();if(busy||!session||mode==='reset')return;
   const username=normalizeHandle(el('handle').value);

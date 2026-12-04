@@ -1,0 +1,4 @@
+jose 6.2.18
+https://registry.npmjs.org/jose/-/jose-6.2.18.tgz
+sha512-doV4thUwgkrycJH4yLeqwTGIIZphHl+pk7CPReuMIhYhncmgzdko85MaCG4YQFTxqMFr1/oEH32tZuKKovcDEg==
+Verified against npm and the installed distribution. Includes the compact JWE module dependency tree.

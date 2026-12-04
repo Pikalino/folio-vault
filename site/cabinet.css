@@ -1,0 +1,17 @@
+.workspace{max-width:720px;margin:0 auto 4rem;padding:1rem clamp(1rem,4vw,3rem);overflow-wrap:anywhere}
+body:has(#signed:not([hidden])) .cover{display:none}
+body:has(#signed:not([hidden])) main{display:block;max-width:720px;padding:1.5rem clamp(1rem,4vw,3rem) 0}
+body:has(#signed:not([hidden])) main h2,body:has(#signed:not([hidden])) main #intro{display:none}
+body:has(#signed:not([hidden])) aside{margin:.5rem 0 1rem}
+#signed,.tools{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+#signed{justify-content:space-between}
+.check{display:flex;align-items:center;gap:.65rem}.check input{width:1.15rem;min-height:1.15rem}
+#restoreOptions,#recoveryPanel{display:grid;gap:.6rem}
+#recoveryPanel{padding:1rem;background:#f4eed7;border-radius:8px;margin:1rem 0}
+#usage,.hint{font-variant-numeric:tabular-nums}
+#entries{list-style:none;padding:0}#entries li{border-top:1px solid var(--line);padding:.8rem 0}
+#entries summary{cursor:pointer;padding:.4rem 0;font-weight:650}#entries p{white-space:pre-wrap}
+#entries img{display:block;max-width:100%;max-height:260px;margin:.7rem 0}
+#record{border-top:1px solid var(--line);padding-top:1rem}h3{margin:.4rem 0}
+textarea,select{font:inherit;padding:.7rem;border:1px solid #aeb3a1;border-radius:6px;background:#fffefb;color:var(--ink)}
+#record .primary{margin:0}#vaultStatus:empty{display:none}

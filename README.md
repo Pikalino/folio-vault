@@ -1,5 +1,9 @@
 # Folio
 
+The encrypted device vault is available for private beta testing on Cloudflare Pages. The release notes cover quotas, backup recovery, security checks and the guest chat assessment. [Open Folio](https://folio-vault-pikalino.pages.dev/) · [Private beta release notes](RELEASE.md)
+
+## GitHub Pages design pilot
+
 A public interface pilot for a browser-based personal vault. [Open the pilot](https://pikalino.github.io/folio-vault/).
 
 Sign in and Create account use Supabase passwordless email with PKCE. Sign in disables account creation. Email verification is checked with the provider. The tab keeps the access token in memory and clears it at sign-out, page exit or token expiry. The browser temporarily stores the PKCE verifier so an email can open another tab on the same device. Requesting a newer link supersedes the older verifier.

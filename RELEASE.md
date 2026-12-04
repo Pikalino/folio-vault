@@ -1,6 +1,6 @@
-# Folio private beta
+# Folio release status
 
-Open [Folio on Cloudflare Pages](https://folio-vault-pikalino.pages.dev/). Sign in with an email and account password, or a configured username. Signup confirmation and password recovery links open in the browser where they were requested. Choose a separate vault passphrase and save the displayed recovery code somewhere separate from the encrypted backup. Use fictional content while the independent security review is pending.
+Open [Folio on Cloudflare Pages](https://folio-vault-pikalino.pages.dev/). Sign in with an email and account password, or a configured username. Signup confirmation and password recovery links open in the browser where they were requested. Choose a separate vault passphrase and save the displayed recovery code somewhere separate from the encrypted backup. The independent vault security review and a successful public signup and recovery delivery check are still outstanding.
 
 ## What gets stored
 
@@ -45,3 +45,10 @@ Run `node --test tests/vault.test.mjs tests/username.test.mjs` for crypto, integ
 2. `supabase/functions/username-login/` функцийг `supabase/config.toml` дахь JWT тохиргоогоор байршуулна. Нэвтрэхийн өмнө дуудагддаг тул нууц үгийг Supabase Auth шалгана. Түлхүүрүүд зөвхөн серверийн орчинд байна. Таван минутад нийт 120, нэрийн хэшээр хуваасан бүлэг бүрд 12 хүртэл оролдлого зөвшөөрнө. Функц бэлэн болмогц сайт бүх төхөөрөмжийн нэрийг дэмжинэ. Өмнө нь тухайн хөтөч дээр хадгалсан нэр тэр хөтөч дээрээ давуу үйлчилнэ.
 3. Supabase Auth-ийн бүртгэл баталгаажуулах болон нууц үг сэргээх имэйлийн гарчиг, загварыг `supabase/config.toml`, `supabase/templates/`-аас тохируулна. Хуучин туршилтын сайтын холбоосыг хадгална.
 4. Хоёр тусдаа хөтчөөр туршина. Нэгэнд нь нэр сонгоод нөгөөд нь нэр, нууц үгээр нэвтэрнэ. Буруу нууц үгээр татгалзах, Монгол гарчигтай сэргээх имэйл ирэх, сэргээсний дараа сан тусдаа нууц хэллэг шаардахыг шалгана.
+## Нийтийн бүртгэлийн имэйл
+
+Бүртгэл болон нууц үг сэргээхэд имэйл баталгаажуулалт шаардлагатай. Үндсэн илгээгчийн хязгаар нь харагдах анхааруулгыг арилгахад өөрчлөгдөхгүй. Үйлчилгээ хүлээх хугацаа өгвөл сайт дахин хүсэлт илгээх боломжтой орон нутгийн цагийг харуулна. Татгалзсан давтан хүсэлт өмнөх холбоосын баталгаажуулалтын түлхүүрийг солихгүй.
+
+Өөрийн домэйнгүй үед Brevo Free дээр илгээгчийн хаягаа баталгаажуулж, гүйлгээний имэйл илгээх эрх нээгдсэн эсэхийг шалгана. Supabase Auth → Email → SMTP Settings хэсэгт серверийг `smtp-relay.brevo.com`, портыг `587`, илгээгчийн нэрийг `Хувийн сан` гэж тохируулна. Илгээгчийн хаяг нь Brevo-д баталгаажуулсан хаяг байна. Нэвтрэх нэр нь Brevo-ийн SMTP login, нууц үг нь тухайн төсөлд зориулсан SMTP түлхүүр байна. Түлхүүрийг зөвхөн Supabase-ийн нууц талбарт оруулна. Имэйл дэх баталгаажуулах холбоос дахин бичигдэхээс сэргийлж холбоосын хяналтыг унтраана.
+
+Нийтэд нээхийн өмнө төслийн багт бүртгэлгүй хяналтын хаягаар бүртгүүлж, имэйлээ баталгаажуулж, нууц үгээр нэвтэрнэ. Дараа нь нууц үг сэргээх имэйл хүлээн авч, нууц үгээ шинэчлэн дахин нэвтэрч шалгана. Brevo Free нь өдөрт 300 имэйл илгээх эрхтэй. Өөрийн домэйнгүй үед Brevo түр орлуулах хаяг ашиглаж болно. [SMTP тохиргоо](https://help.brevo.com/hc/en-us/articles/7924908994450-Send-transactional-emails-using-Brevo-SMTP) · [Үнэгүй багцын хязгаар](https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan)

@@ -7,7 +7,29 @@ const pkceKey='folio-vault.auth.pkce.v1', hour=3600000;
 const el=id=>document.getElementById(id);
 const labels={signin:'Нэвтрэх',signup:'Бүртгүүлэх',forgot:'Нууц үг сэргээх',reset:'Шинэ нууц үг'};
 const handlePattern=/^[a-zа-яёөү0-9_]{3,32}$/u;
-let mode='signin', session=null, busy=false, expiry, generation=0;
+let mode='signin', session=null, busy=false, expiry, retryTimer, generation=0;
+const retryKey=action=>'folio.auth.retry.'+action;
+const retryTimes=new Map();
+function retryDeadline(action){
+  let saved=0;
+  try{saved=Number(sessionStorage.getItem(retryKey(action)))||0;}catch{}
+  return Math.max(saved,retryTimes.get(action)||0);
+}
+function providerDeadline(value){
+  if(!value)return 0;
+  const time=/^\d+$/.test(value)?Date.now()+Number(value)*1000:Date.parse(value);
+  return Number.isFinite(time) && time>Date.now() && time<=8640000000000000 ? time : 0;
+}
+function rememberLimit(error,action){
+  if(!error.retryAt)return;
+  const actions=error.code==='over_email_send_rate_limit' && ['signup','forgot'].includes(action)?['signup','forgot']:[action];
+  for(const name of actions){
+    const until=Math.max(retryDeadline(name),error.retryAt);
+    retryTimes.set(name,until);
+    try{sessionStorage.setItem(retryKey(name),String(until));}catch{}
+  }
+}
+function retryTime(ms){return new Intl.DateTimeFormat('mn-MN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(ms);}
 function say(message, error=false){el('status').textContent=message;el('status').classList.toggle('error',error);}
 const localNameKey='folio.account.device-name.v1';
 let globalNames=false;
@@ -42,6 +64,13 @@ function render(){
   el('signed').hidden=!signed;el('profile').hidden=!signed;
   el('accountForm').hidden=signed;el('forgot').hidden=signed||mode!=='signin';
   for(const id of ['signIn','signUp','submit','identifier','password','showPassword','forgot'])el(id).disabled=busy;
+  clearTimeout(retryTimer);
+  const until=retryDeadline(mode), wait=until-Date.now();
+  if(!signed && wait>0){
+    el('submit').disabled=true;
+    el('submit').textContent=retryTime(until)+' цагаас дахин оролдох';
+    retryTimer=setTimeout(render,Math.min(wait+10,2147483647));
+  }
   el('signIn').setAttribute('aria-pressed',String(mode==='signin'));el('signUp').setAttribute('aria-pressed',String(mode==='signup'));
 }
 function hidePassword(){el('password').type='password';el('showPassword').textContent='Харуулах';el('showPassword').setAttribute('aria-pressed','false');}
@@ -56,15 +85,22 @@ async function api(path,{body,method,token}={}){
   const response=await fetch(server+path,{method:method??(body?'POST':'GET'),headers,body:body?JSON.stringify(body):undefined,
     credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(15000)});
   const data=await response.json().catch(()=>null);
-  if(!response.ok)throw Object.assign(Error('request'),{status:response.status,code:data?.error_code??data?.code});
+  if(!response.ok)throw Object.assign(Error('request'),{status:response.status,code:data?.error_code??data?.code,retryAt:response.status===429?providerDeadline(response.headers.get('Retry-After')):0});
   return data;
 }
 function problem(e,action){
-  if(e.status===429)return 'Хэт олон оролдлого хийсэн байна. Түр хүлээгээд дахин оролдоно уу.';
+  if(e.status===429){
+    const wait=e.retryAt?retryTime(e.retryAt)+' цагаас дахин оролдоно уу.':'Түр хүлээгээд дахин оролдоно уу.';
+    if(['signup','forgot'].includes(action)){
+      const reason=e.code==='over_email_send_rate_limit'?'Имэйл илгээх хязгаарт хүрлээ.':'Хүсэлтийн тоо хязгаарт хүрлээ.';
+      return reason+' Ирсэн имэйл болон спам хавтсаа шалгана уу. '+wait;
+    }
+    return 'Хэт олон оролдлого хийсэн байна. '+wait;
+  }
   if(e.code==='email_not_confirmed')return 'Имэйл хаягаа баталгаажуулаад дахин нэвтэрнэ үү.';
-  if(e.code==='email_address_not_authorized')return 'Туршилтын үед зөвхөн зөвшөөрөгдсөн хаяг руу имэйл илгээх боломжтой.';
+  if(e.code==='email_address_not_authorized')return 'Имэйл илгээх үйлчилгээ энэ хаяг руу илгээхийг зөвшөөрсөнгүй. Сайтын админтай холбогдоно уу.';
   if(e.code==='weak_password')return 'Таахад хэцүү, илүү урт нууц үг сонгоно уу.';
-  if(e.code==='username_unavailable'||e.code==='PGRST202'||e.status===503||e.status===404)return 'Хэрэглэгчийн нэрээр нэвтрэх үйлчилгээ одоогоор бэлэн болоогүй байна. Имэйлээрээ нэвтэрнэ үү.';
+  if(e.code==='username_unavailable'||e.code==='PGRST202'||e.usernameService && (e.status===503||e.status===404))return 'Хэрэглэгчийн нэрээр нэвтрэх үйлчилгээ одоогоор бэлэн болоогүй байна. Имэйлээрээ нэвтэрнэ үү.';
   if(action==='signin' && [400,401,403].includes(e.status))return 'Нэр, имэйл эсвэл нууц үг буруу байна.';
   return 'Хүсэлтийг гүйцэтгэж чадсангүй. Холболтоо шалгаад дахин оролдоно уу.';
 }
@@ -72,8 +108,7 @@ const b64=bytes=>btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replace
 async function challenge(purpose){
   const verifier=b64(crypto.getRandomValues(new Uint8Array(48)));
   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier));
-  localStorage.setItem(pkceKey,JSON.stringify({verifier,issued:Date.now(),purpose}));
-  return {code_challenge:b64(new Uint8Array(digest)),code_challenge_method:'s256'};
+  return {record:JSON.stringify({verifier,issued:Date.now(),purpose}),fields:{code_challenge:b64(new Uint8Array(digest)),code_challenge_method:'s256'}};
 }
 async function start(token,reset,n){
   if(typeof token?.access_token!=='string' || !(Number(token.expires_in)>0))throw Error('session');
@@ -91,7 +126,7 @@ async function start(token,reset,n){
 function expires(){if(session && Date.now()>=session.until){clear();say('Нэвтрэх хугацаа дууссан байна. Дахин нэвтэрнэ үү.');}}
 function normalizeHandle(value){return value.trim().normalize('NFC').toLowerCase();}
 async function submit(e){
-  e.preventDefault();if(busy || location.origin!==origin || !el('accountForm').reportValidity())return;
+  e.preventDefault();if(busy || retryDeadline(mode)>Date.now() || location.origin!==origin || !el('accountForm').reportValidity())return;
   const n=generation,action=mode,identifier=el('identifier').value.trim(),password=el('password').value;
   busy=true;render();say('');
   try{
@@ -103,7 +138,10 @@ async function submit(e){
         if(!handlePattern.test(username))throw Object.assign(Error('credentials'),{status:401});
         const remembered=deviceName();
         if(remembered?.name===username)result=await api('/auth/v1/token?grant_type=password',{body:{email:remembered.email,password}});
-        else if(globalNames)result=await api('/functions/v1/username-login',{body:{username,password}});
+        else if(globalNames){
+          try{result=await api('/functions/v1/username-login',{body:{username,password}});}
+          catch(error){error.usernameService=true;throw error;}
+        }
         else{say('Энэ төхөөрөмжид ийм нэр хадгалаагүй байна. Имэйлээрээ нэвтэрнэ үү.',true);return;}
       }
       await start(result,false,n);
@@ -112,14 +150,25 @@ async function submit(e){
       await api('/auth/v1/user',{method:'PUT',token:session.token,body:{password}});
       if(n===generation){clear();say('Нууц үг шинэчлэгдлээ. Шинэ нууц үгээрээ нэвтэрнэ үү.');}
     }else{
-      const fields=await challenge(action);
+      const {fields,record}=await challenge(action);
       const target=action==='signup'?'signup':'recover';
-      const result=await api('/auth/v1/'+target+'?redirect_to='+encodeURIComponent(origin),{body:{email:identifier,...(action==='signup'?{password}:{}),...fields}});
+      const previous=localStorage.getItem(pkceKey);
+      localStorage.setItem(pkceKey,record);
+      let result;
+      try{
+        result=await api('/auth/v1/'+target+'?redirect_to='+encodeURIComponent(origin),{body:{email:identifier,...(action==='signup'?{password}:{}),...fields}});
+      }catch(error){
+        // A refused request sent no replacement link. Keep the previous link usable.
+        if(error.status>=400 && error.status<500 && error.status!==408 && localStorage.getItem(pkceKey)===record){
+          if(previous===null)localStorage.removeItem(pkceKey);else localStorage.setItem(pkceKey,previous);
+        }
+        throw error;
+      }
       if(n!==generation)return;
       if(action==='signup' && result?.access_token){localStorage.removeItem(pkceKey);await start(result,false,n);}
       else{choose('signin');say(action==='signup'?'Имэйлээ шалгана уу. Баталгаажуулах холбоос ирсэн бол энэ хөтчөөр нээгээрэй.':'Хэрэв энэ имэйл бүртгэлтэй бол сэргээх холбоос очно.');}
     }
-  }catch(err){if(n===generation)say(problem(err,action),true);}
+  }catch(err){if(n===generation){if(err.status===429)rememberLimit(err,action);say(problem(err,action),true);}}
   finally{el('password').value='';hidePassword();busy=false;render();}
 }
 async function callback(code,failed){

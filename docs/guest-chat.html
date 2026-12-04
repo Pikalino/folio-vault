@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>Folio · Guest chat design</title>
+<style>
+*{box-sizing:border-box} :root{--paper:#faf8f2;--ink:#25271f;--muted:#626658;--line:#d9dacf;--blue:#303f98;--pale:#e2e6dc;--serif:"Instrument Serif",Georgia,serif;--sans:"DM Sans",Inter,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",Consolas,monospace}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans)}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border-radius:6px;border:1px solid #b6baaa;background:#fffef9;padding:9px 15px;min-height:44px;font-weight:600}button:hover{background:#eaece3}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #4c61c5;outline-offset:3px}button:disabled{opacity:.5;cursor:default}.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.primary:hover{background:#222d73}.danger{color:#894b35;background:transparent}.mast{border-bottom:1px solid var(--line);display:flex;align-items:center;gap:17px;padding:17px clamp(18px,5vw,80px)}.brand{display:flex;align-items:center;gap:10px;font:700 32px/1 var(--serif);letter-spacing:-2px}.mark{width:27px;height:26px;background:repeating-linear-gradient(90deg,var(--blue) 0 7px,transparent 7px 9px);transform:skewY(-24deg) rotate(-6deg);display:inline-block}.mast small,.kicker,.meta,.clock,.demo{font:12px/1.5 var(--mono);color:var(--muted)}.mast small{padding-left:16px;border-left:1px solid var(--line)}.demo{margin-left:auto}.body{max-width:1200px;margin:auto;padding:clamp(20px,4vw,54px) clamp(15px,4vw,50px)}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.045em;line-height:1.1}h1{font-size:clamp(42px,6vw,76px)}h1 span{color:var(--blue)}h2{font-size:clamp(29px,3vw,40px)}h3{font-size:26px}.intro{color:var(--muted);margin:7px 0 25px}.work{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.frame{min-width:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fffdf7}.framebar{display:flex;gap:10px;align-items:center;background:#eeeee6;border-bottom:1px solid var(--line);padding:12px 19px}.framebar strong{font-size:14px}.avatar{display:grid;place-items:center;border-radius:50%;width:31px;height:31px;font:italic 18px var(--serif);background:#dbe0ed;color:#384872}.guest .avatar{background:#d9e3ce;color:#435537}.framebar .meta{margin-left:auto}.pane{padding:clamp(16px,2.5vw,30px);display:grid;gap:15px;align-content:start}.pane>p,.muted{color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.kicker{color:var(--blue);text-transform:uppercase;letter-spacing:.08em;font-weight:bold}.term{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 0;color:#465039;font:13px/1.65 var(--mono)}.art{height:126px;background:radial-gradient(#b5c1ac 1px,transparent 1px) 0 0/8px 8px,#dde4d7;display:grid;place-items:center;border:1px solid #ccd3c6;border-radius:6px}.envelope{position:relative;transform:rotate(-6deg);width:144px;height:78px;border:1px solid #b78970;background:linear-gradient(150deg,transparent 49%,#b98a70 50%,transparent 51%) 0 0/50% 100% no-repeat,linear-gradient(210deg,transparent 49%,#b98a70 50%,transparent 51%) 100% 0/50% 100% no-repeat,#efc9ac;box-shadow:2px 5px 8px #706d552b}.stamp{position:absolute;right:8px;top:6px;border:1px solid #6b775a;color:#536449;border-radius:50%;font:italic 16px/31px var(--serif);width:36px;text-align:center;transform:rotate(16deg)}.compose{display:grid;gap:8px}.compose textarea,.pane input{background:white;border:1px solid #b7baae;border-radius:5px;padding:10px;min-width:0;width:100%;font-size:16px}.compose textarea{resize:vertical;min-height:62px}.pane label{font-size:13px;color:var(--muted);display:grid;gap:5px}.messages{display:grid;gap:9px;max-height:310px;overflow:auto}.bubble{background:#eeeee4;color:#31352a;padding:10px 13px;border-radius:10px;max-width:88%;justify-self:start;overflow-wrap:anywhere}.bubble.mine{background:#e3e7f7;justify-self:end}.bubble p{white-space:pre-wrap}.receipt{display:grid;gap:5px;background:#fff9e6;border:1px dashed #b3a88a;padding:13px 16px;font:13px var(--mono);margin:4px 0}.receipt strong{font-size:14px}.clock{display:block;color:var(--blue)}.tools{display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:15px;border-top:1px solid var(--line);flex-wrap:wrap}.tools button{font-size:13px}.tools p{color:var(--muted);font-size:13px;margin-right:auto}.tabbar{display:none}.warn{color:#96452e;font-size:13px}.status{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}[hidden]{display:none!important}
+@media(max-width:720px){.mast{padding:13px 17px}.mast small{display:none}.intro{margin-bottom:17px}.tabbar{display:flex;gap:4px;padding:4px;background:#eaeae0;width:100%;margin:0 0 12px;border-radius:6px}.tabbar button{flex:1;background:transparent;border:0}.tabbar button[aria-pressed=true]{background:#fffdf7;color:var(--blue)}.work{grid-template-columns:1fr}.frame:not(.selected){display:none}.pane{padding:18px}.tools{margin-top:13px}.tools p{width:100%}.art{height:110px}}
+.framebar strong,.pane h2,.pane label{overflow-wrap:anywhere;min-width:0}
+</style></head><body><header class="mast"><div class="brand"><i class="mark" aria-hidden="true"></i>Folio</div><small>Personal vault</small><a class="demo" href="./">Folio home</a></header>
+<main class="body"><h1>Guest chat<span>.</span></h1><p class="intro">One guest, one invitation. Messages and photos disappear together 24 hours after the guest joins.</p>
+<nav class="tabbar" aria-label="Preview perspective"><button id="showOwner" aria-pressed="true">Owner view</button><button id="showGuest" aria-pressed="false">Guest view</button></nav>
+<div class="work"><section id="ownerFrame" class="frame selected" aria-label="Owner preview"><header class="framebar"><span class="avatar">A</span><strong>Alex</strong><span class="meta">Vault owner</span></header><div class="pane" id="owner"></div></section>
+<section id="guestFrame" class="frame guest" aria-label="Guest preview"><header class="framebar"><span class="avatar">G</span><strong id="guestBadge" dir="auto">Guest</strong><span class="meta">No account</span></header><div class="pane" id="guest"></div></section></div>
+<div class="tools"><p>Both views run in this browser. Nothing is delivered.</p><button id="expire" disabled>Preview expiry</button><button id="reset">Restart demo</button></div><div id="status" class="status" role="status"></div></main>
+<script>'use strict';
+const day=24*60*60*1000, sessionWindow=2*60*60*1000;
+const startWall=Date.now(), startMono=performance.now();
+let shift=0, lastTime=startWall, timer, mode='owner';
+function now(){
+  lastTime=Math.max(lastTime,Date.now(),startWall+performance.now()-startMono);
+  return lastTime+shift;
+}
+function fresh(){return {state:'empty',delivered:false,guestEnd:0,guestName:'Guest',ownerEnd:now()+sessionWindow,
+  inviteEnd:0,roomEnd:0,admissionRequested:false,messages:[],draft:{owner:'',guest:''},photo:{owner:false,guest:false}}}
+let room=fresh();
+const $=id=>document.getElementById(id);
+function node(tag,text='',cls=''){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+function date(value){return new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(value)}
+function say(text){$('status').textContent=text}
+function pane(side){return $(side)}
+function selectSide(side){
+  mode=side;
+  for(const key of ['owner','guest']){
+    $(key+'Frame').classList.toggle('selected',side===key);
+    $(key==='owner'?'showOwner':'showGuest').setAttribute('aria-pressed',String(side===key));
+  }
+}
+function clearContent(){
+  room.guestName='Guest';room.messages.length=0;room.draft={owner:'',guest:''};room.photo={owner:false,guest:false};
+  room.admissionRequested=false;
+}
+function end(state){clearContent();room.state=state;room.roomEnd=room.inviteEnd=room.guestEnd=0}
+function sync(){
+  const t=now();let changed=false;
+  if(room.state==='invited'&&t>=room.inviteEnd){end('inviteExpired');changed=true}
+  if(room.state==='active'&&t>=room.roomEnd){end('expired');changed=true}
+  for(const side of ['owner','guest']){
+    if(room[side+'End']&&t>=room[side+'End']){
+      room[side+'End']=0;room.draft[side]='';room.photo[side]=false;changed=true;
+    }
+  }
+  if(changed)render();
+  return !changed;
+}
+function schedule(){
+  clearTimeout(timer);
+  const deadlines=[room.ownerEnd,room.guestEnd];
+  if(room.state==='invited')deadlines.push(room.inviteEnd);
+  if(room.state==='active')deadlines.push(room.roomEnd);
+  const next=deadlines.filter(Boolean).sort((a,b)=>a-b)[0];
+  if(next)timer=setTimeout(()=>{sync();schedule()},Math.max(1,next-now()));
+}
+function act(label,fn,cls='secondary'){
+  const b=node('button',label,cls);b.type='button';
+  b.onclick=()=>{if(sync()){fn();render()}};return b;
+}
+function art(){const a=node('div','','art');a.setAttribute('aria-hidden','true');
+  const e=node('div','','envelope');e.append(node('i','24h','stamp'));a.append(e);return a}
+function present(side,kicker,title,copy){
+  const box=pane(side);box.append(node('span',kicker,'kicker'),node('h2',title));
+  if(copy)box.append(node('p',copy));return box;
+}
+function waitingGuest(){
+  const b=present('guest','Guest browser','Waiting for an invite','The recipient opens the invitation on their phone or computer.');
+  b.prepend(art());
+}
+function renderOwnerLock(){
+  const b=present('owner','Owner session','Vault locked','Unlock the owner preview to return. The chat deletion deadline keeps running.');
+  const form=node('form','','compose'),label=node('label','Sample phrase: folio-demo'),field=node('input');
+  field.type='text';field.autocomplete='off';field.required=true;field.id='unlockPhrase';label.append(field);
+  const error=node('span','','warn');error.setAttribute('role','alert');const btn=node('button','Unlock owner preview','primary');
+  form.append(label,error,btn);form.onsubmit=e=>{e.preventDefault();sync();if(field.value!=='folio-demo'){error.textContent='Use the sample phrase folio-demo.';return}
+    room.ownerEnd=now()+sessionWindow;render()};b.append(form)
+}
+function inviteOwner(){
+  if(room.state==='empty'){
+    const b=present('owner','One-to-one conversation','Invite a guest','Share a one-use invitation through a channel you already use. Your guest opens it in a browser.');
+    b.append(node('p','Unused invitation expires in 24 hours.','term'),act('Create guest invite',()=>{
+      room.state='invited';room.delivered=false;room.inviteEnd=now()+day;say('Guest invite ready.');
+    },'primary'));return
+  }
+  const b=present('owner','Invitation ready','Waiting for your guest','Send the link directly to the intended person. Whoever joins first claims it.');
+  b.append(node('span','Join by '+date(room.inviteEnd),'term'));
+  const actions=node('div','','actions');
+  actions.append(act(room.delivered?'View guest invitation':'Preview sending invite',()=>{room.delivered=true;selectSide('guest');say('Guest invitation opened in preview.')},'primary'),
+    act('Revoke invite',()=>{end('revoked');say('Invite revoked.')},'danger'));b.append(actions)
+}
+function inviteGuest(){
+  if(!room.delivered){waitingGuest();return}
+  const invitation=room;
+  const b=present('guest','Private invitation','Alex invited you','Choose the name Alex will see, or leave it blank to join as Guest.');
+  const form=node('form','','compose'),label=node('label','Chat name (optional)'),field=node('input');
+  field.id='guestName';field.dir='auto';field.placeholder='Guest';field.autocomplete='off';field.maxLength=64;
+  const error=node('span','','warn');error.id='nameError';error.setAttribute('role','alert');
+  field.setAttribute('aria-describedby','nameError');label.append(field);
+  const join=node('button','Join chat','primary');join.type='submit';form.append(label,error,join);
+  form.onsubmit=e=>{
+    e.preventDefault();
+    if(!sync()||room!==invitation||room.state!=='invited'||!room.delivered)return;
+    const name=field.value.normalize('NFC').trim();
+    if([...name].length>32||/[\u0000-\u001f\u007f-\u009f\u061c\u200b\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff]/u.test(name)){
+      error.textContent='Use up to 32 visible characters.';field.setAttribute('aria-invalid','true');field.focus();return;
+    }
+    const t=now();room.guestName=name||'Guest';room.state='active';room.inviteEnd=0;room.roomEnd=t+day;room.guestEnd=t+sessionWindow;
+    say('Guest joined. The 24-hour chat has started.');render();
+  };
+  b.prepend(art());b.append(node('p','No account is needed. This conversation disappears 24 hours after you join.','term'),form);
+}
+function receipt(){const r=node('div','','receipt');r.append(node('strong','NORTH MARKET'),node('span','Sample receipt'),node('span','TOTAL       $7.50'));return r}
+function send(side){
+  if(!sync()||room.state!=='active'||!room[side+'End'])return;
+  const text=room.draft[side].trim(),photo=room.photo[side];
+  if(!text&&!photo)return;
+  room.messages.push({side,text,photo});
+  room.draft[side]='';room.photo[side]=false;render();say('Message added to the local preview.')
+}
+function renderChat(side){
+  const guest=side==='guest';
+  const b=present(side,'One-to-one chat',guest?'Chat with Alex':'Chat with '+room.guestName);
+  b.append(node('span','Disappears '+date(room.roomEnd),'clock'));
+  if(guest&&!room.guestEnd){
+    b.append(node('p','Your two-hour guest session ended. Ask Alex to approve this browser again. The original chat deadline still applies.'),
+      act(room.admissionRequested?'Approval requested':'Ask to return',()=>{room.admissionRequested=true}));
+    if(room.admissionRequested)b.lastChild.disabled=true;return
+  }
+  if(!guest&&room.admissionRequested)b.append(act('Allow guest to return',()=>{room.guestEnd=now()+sessionWindow;room.admissionRequested=false;say('Guest session renewed.')},'primary'));
+  const list=node('div','','messages');list.setAttribute('aria-label','Conversation');
+  for(const m of room.messages){const bubble=node('div','','bubble'+(side===m.side?' mine':''));bubble.append(node('small',m.side==='owner'?'Alex · Owner':room.guestName+' · Guest','meta'));if(m.text)bubble.append(node('p',m.text));if(m.photo)bubble.append(receipt());list.append(bubble)}
+  if(!room.messages.length)list.append(node('p','No messages yet.','muted'));b.append(list);
+  list.scrollTop=list.scrollHeight;
+  const form=node('form','','compose'),label=node('label','Message to '+(guest?'Alex':room.guestName));
+  const text=node('textarea');text.rows=2;text.maxLength=2000;text.value=room.draft[side];
+  text.placeholder='Write a message';text.oninput=()=>{if(sync()&&room.state==='active'&&room[side+'End'])room.draft[side]=text.value};
+  label.append(text);form.append(label);
+  if(room.photo[side])form.append(receipt());
+  const row=node('div','','actions');row.append(act(room.photo[side]?'Remove sample photo':'Attach sample photo',()=>{room.photo[side]=!room.photo[side]}));
+  const submit=node('button','Send in preview','primary');submit.type='submit';row.append(submit);form.append(row);
+  form.onsubmit=e=>{e.preventDefault();send(side)};b.append(form);
+}
+function closed(side){
+  const closedInvite=['revoked','inviteExpired'].includes(room.state);
+  const title=room.state==='revoked'?'Invitation revoked':closedInvite?'Invitation expired':'Chat expired';
+  const b=present(side,'Closed',title,closedInvite?'This link can no longer open a chat.':'The conversation and its pictures have disappeared for both people.');
+  if(side==='owner')b.append(act('Start a new invitation',()=>{const expires=room.ownerEnd;room=fresh();room.ownerEnd=expires},'primary'));
+}
+function render(){
+  $('guestBadge').textContent=room.guestEnd&&room.state==='active'?room.guestName:'Guest';
+  $('owner').replaceChildren();$('guest').replaceChildren();
+  for(const side of ['owner','guest']){
+    if(side==='owner'&&!room.ownerEnd)renderOwnerLock();
+    else if(!['empty','invited','active'].includes(room.state))closed(side);
+    else if(room.state==='active')renderChat(side);
+    else if(side==='owner')inviteOwner();
+    else if(room.state==='empty')waitingGuest();else inviteGuest();
+  }
+  $('expire').disabled=!['invited','active'].includes(room.state);
+  $('expire').textContent=room.state==='invited'?'Preview invite expiry':'Preview chat expiry';
+  selectSide(mode);schedule();
+}
+$('showOwner').onclick=()=>{sync();selectSide('owner')};$('showGuest').onclick=()=>{sync();selectSide('guest')};
+$('expire').onclick=()=>{if(!sync()||!['invited','active'].includes(room.state))return;
+  const deadline=room.state==='invited'?room.inviteEnd:room.roomEnd;shift+=Math.max(0,deadline-now())+1;sync();selectSide('guest');say('Expiry preview complete.')};
+$('reset').onclick=()=>{shift=0;room=fresh();mode='owner';render();say('Demo restarted.')};
+window.addEventListener('focus',sync);window.addEventListener('pageshow',sync);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+render();</script></body></html>

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; form-action 'none'; base-uri 'none'"><title>Folio — Personal vault mockups</title><style>*{box-sizing:border-box} :root{--paper:#faf8f2;--ink:#272820;--muted:#636458;--edge:#dcdad1;--blue:#313e99;--peach:#ecc0a7;--serif:"Instrument Serif","Iowan Old Style",Georgia,serif;--sans:"DM Sans",Inter,"Segoe UI",system-ui,sans-serif;--mono:"IBM Plex Mono",Consolas,monospace}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.45 var(--sans)}button,input,select{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #495fce;outline-offset:3px}button:disabled{cursor:default;opacity:.6}[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.mast{height:74px;display:flex;align-items:center;gap:19px;border-bottom:1px solid var(--edge);padding:0 clamp(18px,3vw,46px);background:var(--paper)}.brand{display:flex;align-items:center;gap:12px;font:700 34px/.9 var(--serif);letter-spacing:-2px}.mark{width:31px;height:32px;position:relative;display:inline-block;transform:rotate(-9deg)}.mark i{position:absolute;width:14px;height:24px;background:var(--blue);border:1px solid var(--paper);transform:skewY(-21deg);top:6px;left:2px}.mark i:nth-child(2){left:9px;top:3px}.mark i:nth-child(3){left:16px;top:0}.brandline{padding-left:19px;border-left:1px solid var(--edge);color:var(--muted);font-size:13px}.right{margin-left:auto;display:flex;align-items:center;gap:26px}.demo{font-size:12px;display:flex;gap:8px;align-items:center;color:var(--muted)}.demo i{width:7px;height:7px;border:1.5px solid #68795a;border-radius:50%}.small,.solid,.square,.secondaryBtn{min-height:43px;font-weight:600}.outline,.secondaryBtn,.square{border:1px solid #bcbdb0;border-radius:6px;padding:0 15px}.outline{display:flex;gap:8px;align-items:center}.lockicon{width:13px;height:10px;border:1.5px solid;border-radius:2px;position:relative;margin-top:4px}.lockicon:before{content:"";position:absolute;width:6px;height:6px;border:1.5px solid;border-bottom:0;border-radius:5px 5px 0 0;top:-7px;left:2px}.mobileMenu{display:none}.shell{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:calc(100dvh - 74px)}aside{border-right:1px solid var(--edge);display:flex;flex-direction:column;padding:34px 15px 20px;background:#f2f0e8}.sidehead,.over,.tag,.colhead,.sidefoot small,.recdate,.mono,.tiny{font-family:var(--mono);font-size:11px;letter-spacing:.08em}.sidehead,.over,.colhead{text-transform:uppercase}.sidehead{margin:0 12px 11px;color:var(--muted)}.second{margin-top:34px}nav{display:grid;gap:4px}nav button{min-height:43px;border-radius:5px;display:flex;align-items:center;text-align:left;padding:8px 12px;gap:11px;font-size:14px}.glyph{width:19px;text-align:center;font:20px/1 var(--sans);color:var(--blue)}nav button[aria-current=page]{color:#263289;background:#dfe2f3;font-weight:650}nav button:hover,.square:hover,.outline:hover,.secondaryBtn:hover{background:#e8e7dd}nav .num{margin-left:auto;font:11px var(--mono);color:#66665b}.sidefoot{display:flex;align-items:center;gap:11px;margin:auto 9px 0;padding-top:50px;font-size:13px;font-weight:600}.sidefoot small{display:block;letter-spacing:0;color:var(--muted);font-weight:400}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#dbdacc;color:#383b30;font:italic 21px var(--serif)}main{width:100%;max-width:1350px;min-width:0;padding:clamp(26px,3.7vw,55px) clamp(24px,4.4vw,72px) 48px}.heading,.listhead{display:flex;gap:12px;justify-content:space-between;align-items:center}h1,h2,p{margin:0}h1,h2{font-family:var(--serif);font-weight:400}h1{font-size:clamp(2.8rem,2rem + 3vw,5.5rem);line-height:1.02;letter-spacing:-.065em}h1 span{color:var(--blue)}#sub{margin-top:8px;color:var(--muted);font-size:14px}.solid{background:var(--blue);color:white;padding:10px 18px;border-radius:6px;white-space:nowrap}.solid:hover{background:#202b76}#feature{position:relative;display:grid;grid-template-columns:1fr .95fr;margin:27px 0 29px;overflow:hidden;isolation:isolate;background:#dfe4dc;border:1px solid #c6cfc1;border-radius:9px;min-height:200px}.featuretext{padding:23px clamp(19px,3vw,42px);z-index:1;align-self:center}.over{font-weight:600;color:#4b5645}.pin{font-size:14px;margin-right:4px}.featuretext h2{margin:9px 0 4px;font-size:clamp(1.9rem,1.5rem + 1.4vw,3.3rem);line-height:1.06;letter-spacing:-.045em}.featuretext p{color:#495343;font-size:14px}.featuretext p span{padding:0 4px;color:#76816e}.featurelink{min-height:43px;padding:0;border-bottom:1px solid #858e80;margin-top:7px;font-size:13px;font-weight:650}.featurelink span{margin-left:9px}.art{position:relative;min-height:202px;align-self:stretch;container-type:inline-size}.printgrid{position:absolute;inset:0;background:radial-gradient(#a2afa0 1px,transparent 1px) 0 0/9px 9px;mask-image:linear-gradient(90deg,transparent,#000 37%)}.folderback,.folderfront{position:absolute;width:64%;max-width:290px;height:115px;background:#c7866b;bottom:-8px;left:16%;transform:rotate(-9deg);border:1px solid #a46c52;box-shadow:1px 3px 12px #40372226}.folderback:before{content:"";position:absolute;width:48%;height:14px;background:#c7866b;border:1px solid #a46c52;border-bottom:0;border-radius:6px 10px 0 0;left:-1px;top:-14px}.folderfront{height:68px;background:linear-gradient(125deg,#dfab90,#cc8d72);bottom:-17px;box-shadow:0 -2px 5px #4737261a}.folderfront span{font:10px var(--mono);color:#643d2f;position:absolute;left:13px;top:11px;border:1px solid #9f6952;padding:3px 7px}.sheet{width:156px;position:absolute;bottom:27px;left:32%;background:#fff9e8;box-shadow:2px 4px 9px #34352935;transform:rotate(9deg);padding:14px 13px 16px;text-align:center;font:9px/1.5 var(--mono);color:#504c3e}.merchant{font-weight:bold;font-size:14px;letter-spacing:-.04em}.ticketrow{display:flex;justify-content:space-between}.ticketrow b{font-weight:400}.sheet hr{border:none;border-top:1px dashed #a4a08b;margin:5px 0}.barcode{width:72%;height:11px;background:repeating-linear-gradient(90deg,#685e50 0 1px,transparent 1px 3px,#685e50 3px 5px,transparent 5px 6px);margin:8px auto 0}.paperclip{position:absolute;width:15px;height:40px;border:2px solid #8b8b7a;border-radius:10px;right:25%;bottom:8px;transform:rotate(5deg);box-shadow:1px 1px 2px #0003}
+.listhead{margin-bottom:12px}.listhead h2,#other h2{font-size:clamp(1.55rem,1.25rem + 1vw,2.3rem);letter-spacing:-.045em}.views{display:inline-flex;background:#ebeae1;border:1px solid var(--edge);border-radius:6px;padding:3px;gap:2px}.views button{min-height:36px;padding:3px 12px;color:#5b5d53;font-size:13px;border-radius:4px}.views button[aria-pressed=true]{background:#fffdf8;box-shadow:0 1px 3px #30342724;color:var(--blue);font-weight:650}.search{border:1px solid #cbcbbf;border-radius:5px;display:flex;gap:11px;align-items:center;padding:0 13px;background:#fffdf8}.search input{border:0;background:transparent;min-height:42px;min-width:0;flex:1}.lens{width:13px;height:13px;border:1.5px solid var(--muted);border-radius:50%;position:relative}.lens:after{content:"";position:absolute;width:6px;height:1.5px;right:-4px;bottom:-2px;transform:rotate(45deg);background:var(--muted)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:12px;margin-top:14px}.card{position:relative;text-align:left;background:#fffdf8;border:1px solid var(--edge);border-radius:7px;padding:15px 15px 14px;display:flex;align-items:flex-start;gap:12px;flex-direction:column}.card:hover,.row:hover{background:#f1f1e8;border-color:#afb3a2}.cardtop{width:100%;display:flex;align-items:center;justify-content:space-between}.tag{letter-spacing:.025em;color:var(--muted)}.tile{width:33px;height:36px;display:grid;place-items:center;border-radius:4px;font:600 18px/1 var(--serif)}.Receipt{background:#ecd6c5;color:#754628}.Note{background:#dfe5c9;color:#485a26}.Person{background:#dce3ef;color:#354a75}.Login{background:#e7ddec;color:#704b77}.card strong,.row strong{font-size:15px;font-weight:650;display:block}.recdate{font-size:11px;letter-spacing:0;color:var(--muted);margin-top:2px;display:block}.index-mode #library{margin-top:25px}.rows{border-top:2px solid #3c4160;margin-top:16px}.row,.colhead{display:grid;align-items:center;grid-template-columns:1fr 19% 16% 22px;gap:12px}.row{width:100%;text-align:left;min-height:61px;border-bottom:1px solid var(--edge);padding:8px}.rowname{display:flex;align-items:center;gap:12px;min-width:0}.row .tile{width:30px;height:30px;flex:none}.row .type,.row .date{color:var(--muted);font-size:13px}.colhead{font-size:10px;color:var(--muted);border-bottom:1px solid var(--edge);padding:10px 8px}.empty,.panel{border:1px solid var(--edge);background:#fffdf8;border-radius:7px;padding:22px;margin-top:14px}.empty p,.quiet,.panel p{color:var(--muted);margin:6px 0 15px}.othergrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin-top:14px}.panel{margin:0}.panel .over{display:block;color:var(--blue);margin-bottom:10px}#other{margin-top:24px}.msg{background:#edece3;border-radius:12px 12px 12px 1px;margin:14px 0 0;max-width:420px;padding:12px 16px}.msg.mine{margin-left:auto;background:#e2e6f8;border-radius:12px 12px 1px 12px}.msg p{margin:5px 0;color:var(--ink)}.quiet{font-size:14px}.secondaryBtn{background:#fffdf8}.square{min-width:42px;padding:0 8px;font-size:21px}
+dialog{width:min(94vw,460px);max-height:90dvh;overflow:auto;color:var(--ink);background:#faf8f2;border:1px solid #a8ab99;border-radius:12px;box-shadow:0 18px 90px #1d211a46;padding:24px}dialog:modal{overscroll-behavior:contain}dialog::backdrop{background:#212b2a69;overscroll-behavior:contain;overflow:hidden}.dialogtop{display:flex;align-items:center;justify-content:space-between}.dialogtop .square{border-color:var(--edge)}dialog h2{font-size:36px;letter-spacing:-.055em;line-height:1.1;margin:14px 0 18px}.field{display:grid;gap:5px;border-top:1px solid var(--edge);padding:12px 0}.field small,.formrows label{color:var(--muted);font-size:13px}.formrows{display:grid;gap:12px}.formrows label{display:grid;gap:5px}.formrows select{padding:9px;border:1px solid #c5c6b8;border-radius:4px;background:#fff;min-height:44px}.formrows .quiet{margin:0}.dialogtop .over{color:var(--blue)}.lockcard{text-align:center;max-width:560px;margin:0 auto;padding:clamp(60px,12vh,140px) 20px}.lockart{width:110px;height:110px;background:#dee3d5;border:1px solid #bdc6b4;display:grid;place-items:center;margin:0 auto 22px;transform:rotate(-6deg);border-radius:16px}.biglock{display:block;width:47px;height:38px;background:var(--blue);border-radius:6px;position:relative;margin-top:16px}.biglock:before{content:"";position:absolute;width:24px;height:22px;left:7px;top:-20px;border:5px solid var(--blue);border-bottom:0;border-radius:18px 18px 0 0}.lockcard p{color:var(--muted);margin:15px 0 24px}.lockcard small{display:block;color:var(--muted);font:11px var(--mono);margin-top:20px}
+@media(min-width:1550px){.shell{grid-template-columns:minmax(224px,calc((100% - 1270px)/2)) minmax(0,1fr)}aside{padding-left:max(15px,calc(100% - 218px))}}
+@media(max-width:950px){.shell{grid-template-columns:185px minmax(0,1fr)}main{padding:29px 25px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:730px){.mast{height:61px;gap:9px;padding:0 14px}.brand{font-size:28px;gap:8px}.mark{scale:.8;margin:0 -3px}.right{gap:10px}.demo{font-size:11px}.brandline,.extended{display:none}.mobileMenu{display:block;border:0}.square,.small,.views button{min-height:44px}.small{padding:0 11px}.shell{display:block;min-height:calc(100dvh - 61px)}aside{display:none;border-right:0;border-bottom:1px solid var(--edge);padding:15px 18px}aside.open{display:flex}.sidefoot{display:none}.second{margin-top:15px}nav{grid-template-columns:1fr 1fr}.sidehead{margin:0 9px 7px}main{padding:25px 18px 35px}.solid{padding:10px 13px}.featuretext{padding:18px}.featuretext p{font-size:12px}.featuretext p span{padding:0}.featuretext h2{font-size:29px}#feature{grid-template-columns:1.15fr 1fr;min-height:170px;margin:20px 0 22px}.art{min-height:170px}.sheet{left:5%;width:114px;font-size:7px;bottom:17px;padding:10px}.merchant{font-size:10px}.folderback{height:90px;left:0;width:95%}.folderfront{left:0;width:95%;height:53px}.paperclip{right:10%}.card{padding:12px;gap:9px}.cards{gap:9px}.views button{padding:2px 7px;font-size:12px}.listhead{gap:6px}.row,.colhead{grid-template-columns:1fr 22%;gap:4px}.row .type,.row .arrow,.colhead .type,.colhead .arrow{display:none}.rowname{gap:8px}.row strong,.card strong{font-size:14px}.row .date{font-family:var(--mono);font-size:11px}.heading{align-items:center}.heading h1{font-size:clamp(2.4rem,2.1rem + 1.9vw,3.5rem)}#sub{font-size:12px}.othergrid{grid-template-columns:1fr}}
+@media(max-width:365px){.demo{display:none}.mast{padding:0 8px}main{padding:22px 12px}.featuretext{padding:13px}.views button{padding:2px 5px}.art{min-height:152px}.row .tile{display:none}}
+@media(prefers-reduced-motion:no-preference){.card,.solid,.row,.views button{transition:background .12s ease}}.Photo{color:#315950;background:#d9e8e0}.pictureform input[type=file]{max-width:100%;min-width:0;min-height:46px;font:inherit;display:block;width:100%;color:var(--ink);background:#fffdf8;border:1px solid #c5c6b8;border-radius:5px;padding:5px}.pictureform input::file-selector-button{font:inherit;color:var(--blue);padding:7px 10px;border:0;border-radius:3px;background:#e8eaf6;cursor:pointer}.pictureform .quiet{margin:0}.picstatus{font-size:13px;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere}.picstatus:empty,.picked:empty{display:none}.picked{display:grid;gap:6px}.pickedRow{display:grid;grid-template-columns:50px minmax(0,1fr) 44px;gap:10px;align-items:center;padding:6px;border:1px solid var(--edge);border-radius:5px}.pickedRow strong,.pickedRow small{display:block;font-size:13px;overflow-wrap:anywhere}.pickedRow small{color:var(--muted)}.pickedThumb,.recordThumb{width:48px;height:42px;object-fit:cover;border-radius:3px}.row .recordThumb{width:30px;height:30px}.detailPicture,.msgPicture{display:block;width:100%;max-height:50dvh;object-fit:contain;background:#e9e8df;border-radius:5px;margin:8px 0 12px}.picActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.picActions .solid{margin-left:auto}.chatActions{margin-top:18px}.card strong,.row strong,dialog h2,.msg small,.msg .tiny{overflow-wrap:anywhere}.rowname strong{min-width:0}.pictureStart{display:flex;align-items:center;justify-content:space-between;text-align:left}.pictureStart:after{content:'↗';color:var(--blue)}.recordThumb{flex:none}
+.pictureform .picturePicker{position:relative;display:grid;place-items:center;min-height:46px;border:1px dashed #828bb0;border-radius:5px;background:#eeeff9;color:var(--blue);font-size:14px;font-weight:600}.pictureform .picturePicker:focus-within{outline:3px solid #495fce;outline-offset:3px}.pictureform .picturePicker input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.covered #shell,.covered #dialog{visibility:hidden!important}.lockcard form{max-width:305px;margin:auto;display:grid;gap:8px;text-align:left}.lockcard form label{font-weight:600}.lockcard code{font:14px var(--mono);background:#e8eadf;border-radius:4px;padding:2px 6px}.lockcard input{min-height:45px;background:white;border:1px solid #b1b2a8;border-radius:5px;padding:8px 10px;font-size:16px}.lockcard form span{font-size:13px;color:var(--muted)}.lockcard #phraseError{color:#953510}.lockcard #phraseError:empty{display:none}.lockcard .solid{margin-top:7px}
+</style></head>
+<body>
+<header class="mast"><button class="mobileMenu square" id="menu" hidden aria-label="Open navigation" aria-expanded="false" aria-controls="side">☰</button><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Folio</div><a class="brandline" href="./">Folio home</a><div class="right"><span class="demo"><i></i> <span id="sessionLabel" role="status">Design preview</span></span><button hidden id="lock" class="small outline"><span class="lockicon" aria-hidden="true"></span> Lock<span class="extended"> vault</span></button></div></header>
+<div class="shell" id="shell" hidden><aside id="side"><div class="sidehead">Library</div><nav id="nav" aria-label="Library collections"></nav><div class="sidehead second">Workspace</div><nav aria-label="Workspace" id="workspaceNav"><button data-page="chat"><span class="glyph">◌</span>Private chat</button><button data-page="backup"><span class="glyph">⇅</span>Backup &amp; restore</button></nav><div class="sidefoot"><div class="avatar">F</div><div>Sample vault<small>Design preview</small></div></div></aside>
+<main id="main" tabindex="-1"><div class="heading"><div><h1 id="title">Your cabinet<span>.</span></h1><p id="sub"></p></div><button id="add" class="solid">＋&nbsp; Add item</button></div>
+<section id="feature" aria-label="Pinned receipt"><div class="featuretext"><div class="over"><span class="pin">⌖</span> Pinned receipt</div><h2>North Market</h2><p>Weekly groceries <span> / </span> Nov 28</p><button id="openPin" class="featurelink">Open receipt <span>↗</span></button></div><div class="art" aria-hidden="true"><div class="printgrid"></div><div class="folderback"></div><div class="sheet"><div class="merchant">NORTH MARKET</div><div>GROCERY &amp; GOODS</div><hr><div class="ticketrow"><b>Produce</b><b>12.50</b></div><div class="ticketrow"><b>Pantry</b><b>19.90</b></div><hr><div class="ticketrow"><strong>TOTAL</strong><strong>32.40</strong></div><div class="barcode"></div></div><div class="folderfront"><span>Folio / Receipts</span></div><div class="paperclip"></div></div></section>
+<section id="library"><div class="listhead"><h2 id="sectitle">All records</h2><div class="views" aria-label="Layout"><button id="cabinet" aria-pressed="true">▦ <span>Cabinet</span></button><button id="index" aria-pressed="false">☷ <span>Index</span></button></div></div><div class="search"><span aria-hidden="true" class="lens"></span><input id="query" type="search" aria-label="Search records" placeholder="Search titles, types, or details"></div><div id="results"></div><div class="sr" id="count" aria-live="polite"></div></section>
+<section id="other" hidden></section></main></div>
+<section id="locked"><div class="lockcard"><div class="lockart" aria-hidden="true"><span class="biglock"></span></div><h1>Vault locked<span>.</span></h1><p id="lockReason">Unlock the demo for up to two hours.</p><form id="demoUnlock" autocomplete="off"><label for="phrase">Sample phrase <code>folio-demo</code></label><input id="phrase" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="phraseHint phraseError"><span id="phraseHint">Use only the sample phrase.</span><span id="phraseError" role="alert"></span><button class="solid" id="unlock">Unlock demo vault →</button></form><small>Public pilot · use sample content only</small></div></section>
+<dialog id="dialog" aria-labelledby="dialogTitle" closedby="any"><div class="dialogtop"><span class="over" id="dialogKind">Record</span><button class="square" aria-label="Close dialog" id="close">×</button></div><h2 id="dialogTitle" tabindex="-1"></h2><div id="dialogBody"></div></dialog>
+<template id="addTemplate"><div class="formrows"><button type="button" class="secondaryBtn pictureStart" id="startPictures">Add pictures…</button><label>Record type<select id="newType"><option>Receipt</option><option>Note</option><option>Person</option><option>Login</option></select></label><label>Sample item<select id="newSample"></select></label><p class="quiet">Choose a fictional item to preview adding a record.</p><button class="solid" id="addConfirm">Add to demo vault</button></div></template>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+const types={Receipt:{plural:'Receipts',icon:'≣'},Note:{plural:'Notes',icon:'¶'},Person:{plural:'People',icon:'@'},Photo:{plural:'Photos',icon:'▧'},Login:{plural:'Logins',icon:'✳'}};
+const records=[
+ {name:'North Market',type:'Receipt',date:'Nov 28',detail:'Weekly groceries',fields:[['Merchant','North Market'],['Total','$32.40'],['Items','Produce · $12.50 / Pantry · $19.90']]},
+ {name:'Spare key instructions',type:'Note',date:'Nov 27',detail:'Home · household',fields:[['Notebook','Household'],['Note','The sample spare key is with the front desk. Bring the blue tag when collecting it.']]},
+ {name:'Mira Chen',type:'Person',date:'Nov 26',detail:'Building manager',fields:[['Relationship','Building manager'],['Email','mira@example.com'],['Context','Contact for building access and maintenance.']]},
+ {name:'Reading club',type:'Login',date:'Nov 24',detail:'Member account',fields:[['Email','reader@example.com'],['Sample password','•••• •••• ••••']]},
+ {name:'Eastside Books',type:'Receipt',date:'Nov 22',detail:'Books · $18.00',fields:[['Merchant','Eastside Books'],['Total','$18.00'],['Item','One paperback']]},
+ {name:'Weekend packing list',type:'Note',date:'Nov 20',detail:'Travel · checklist',fields:[['Notebook','Travel'],['Note','Pack a charger, headphones, and a raincoat.']]}
+];
+const extra={Receipt:['Corner Bakery','Union Station kiosk'],Note:['Balcony care notes','Moving checklist'],Person:['Alex Rivera','Robin Lane'],Login:['Community garden','Demo newsletter']};
+const imageFormats = 'image/jpeg,image/png,image/webp';
+const maxPictureSize = 20 * 1024 * 1024;
+const chatPictures = [];
+
+function pictureElement(photo, className) {
+  const image = el('img', className);
+  image.src = photo.url;
+  image.alt = photo.name;
+  return image;
+}
+
+async function readPicture(file) {
+  if (file.size > maxPictureSize) throw new Error('Choose a file under 20 MiB.');
+  const head = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+  const has = (offset, bytes) => bytes.every((value, index) => head[offset + index] === value);
+  const jpeg = has(0, [255,216,255]);
+  const png = has(0, [137,80,78,71,13,10,26,10]);
+  const webp = has(0, [82,73,70,70]) && has(8, [87,69,66,80]);
+  if (!jpeg && !png && !webp) throw new Error('Choose a JPEG, PNG, or WebP image.');
+  const url = URL.createObjectURL(new Blob([file], {type: jpeg ? 'image/jpeg' : png ? 'image/png' : 'image/webp'}));
+  try {
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    return {url, name:file.name, width:image.naturalWidth, height:image.naturalHeight};
+  } catch {
+    URL.revokeObjectURL(url);
+    throw new Error('This picture could not be opened. Try another image.');
+  }
+}
+
+function pickPictures(destination) {
+  const chat = destination === 'chat';
+  const dialog = $('dialog');
+  const body = $('dialogBody');
+  // The Add item picker can switch to pictures inside the same native dialog.
+  if (!dialog.open) modal(chat ? 'Chat attachment' : 'New record',chat ? 'Attach pictures' : 'Add pictures');
+  else {
+    body.replaceChildren();
+    $('dialogKind').textContent = 'New record';
+    $('dialogTitle').textContent = 'Add pictures';
+    $('dialogTitle').focus();
+  }
+  const picked = [];
+  let active = true;
+  let busy = false;
+  const form = el('div','formrows pictureform');
+  const note = el('p','quiet',chat ? 'Preview with Mira in this tab. Nothing is sent.' : 'Pictures stay in this tab and clear when you reload.');
+  const category = el('select');
+  category.id='pictureCollection';
+  if (!chat) {
+    const label=el('label','','Save as');
+    for (const type of ['Photo','Receipt']) {
+      const option=el('option','',type==='Photo'?'Photos':'Receipts');
+      option.value=type; category.append(option);
+    }
+    category.value = destination === 'Receipt' ? 'Receipt' : 'Photo';
+    label.append(category); form.append(label);
+  }
+  const label = el('label','picturePicker', 'Choose pictures…');
+  const input = el('input');
+  input.type='file'; input.multiple=true; input.accept=imageFormats;
+  input.id='pictureFiles';
+  label.append(input);
+  const hint = el('small','quiet','JPEG, PNG, or WebP · up to 20 MiB per picture');
+  hint.id='pictureHint';
+  const status=el('div','picstatus');status.id='pictureStatus';status.setAttribute('role','status');
+  input.setAttribute('aria-describedby','pictureHint pictureStatus');
+  const list=el('div','picked');
+  const commit=el('button','solid');commit.id='confirmPictures';
+  const cancel=el('button','secondaryBtn','Cancel');
+  const actions=el('div','picActions');actions.append(cancel,commit);
+  form.append(label,hint,status,list,note,actions);body.append(form);
+
+  function sync() {
+    list.replaceChildren();
+    for (const photo of picked) {
+      const row=el('div','pickedRow');
+      const meta=el('div');meta.append(el('strong','',photo.name),el('small','',photo.width+' × '+photo.height));
+      const remove=el('button','square','×');remove.setAttribute('aria-label','Remove '+photo.name);
+      remove.onclick=()=>{
+        picked.splice(picked.indexOf(photo),1);URL.revokeObjectURL(photo.url);sync();input.focus();
+      };
+      row.append(pictureElement(photo,'pickedThumb'),meta,remove);list.append(row);
+    }
+    commit.disabled = busy || !picked.length;
+    commit.textContent=(chat?'Add to demo chat':'Add to demo vault')+(picked.length?' ('+picked.length+')':'');
+  }
+  input.onchange=async()=>{
+    const files=Array.from(input.files);input.value='';
+    if (!files.length) return;
+    busy=true;input.disabled=true;status.textContent='Preparing pictures…';sync();
+    const errors=[];
+    for (const file of files) {
+      if (!active || !dialog.open) break;
+      try {
+        const photo=await readPicture(file);
+        if (!active || !dialog.open) { URL.revokeObjectURL(photo.url); break; }
+        picked.push(photo);
+      } catch(error) { errors.push(file.name+' — '+error.message); }
+    }
+    if (!active || !dialog.open) return;
+    busy=false;input.disabled=false;
+    status.textContent=errors.join('\n') || (picked.length+' ready to add.');
+    sync();
+  };
+  dialog.addEventListener('close',()=>{
+    active=false;
+    picked.forEach(photo=>URL.revokeObjectURL(photo.url));
+    picked.length=0;
+  },{once:true});
+  cancel.onclick=()=>dialog.close();
+  commit.onclick=()=>{
+    if(busy || !picked.length) return;
+    const added=picked.splice(0);
+    if(chat) chatPictures.push(...added);
+    else {
+      const type=category.value;
+      const newRecords=added.map(photo=>({
+        name:photo.name,type,date:'Just now',detail:photo.width+' × '+photo.height,
+        fields:[['Collection',types[type].plural]],photo
+      }));
+      records.unshift(...newRecords);
+    }
+    dialog.close();
+    selectPage(chat?'chat':category.value);
+  };
+  sync();
+}
+
+const navPages=['All',...Object.keys(types)];
+let page='All',layout=new URL(location.href).searchParams.get('view')==='index'?'index':'cabinet',locked=true,backed=false,restored=false,reply=false;
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function resetNav(){const nav=$('nav');nav.replaceChildren();navPages.forEach(key=>{const t=types[key];const b=el('button');b.dataset.page=key;b.append(el('span','glyph',t?t.icon:'▦'),el('span','',t?t.plural:'All records'),el('span','num',t?records.filter(r=>r.type===key).length:records.length));nav.append(b)})}
+function selectPage(key){page=key;$('query').value='';$('side').classList.remove('open');$('menu').setAttribute('aria-expanded','false');render()}
+function tile(r){if(r.photo){const thumb=pictureElement(r.photo,'recordThumb');thumb.alt='';return thumb}const t=el('span','tile '+r.type,types[r.type].icon);t.setAttribute('aria-hidden','true');return t}
+function recordsView(){
+ const search=$('query').value.trim().toLowerCase();const visible=records.filter(r=>(page==='All'||page===r.type)&&[r.name,r.type,r.detail,...r.fields.map(f=>f[1])].some(v=>v.toLowerCase().includes(search)));
+ const out=$('results');out.replaceChildren();$('count').textContent=visible.length+' matching records';
+ if(!visible.length){const empty=el('div','empty');empty.append(el('strong','',!search&&page==='Photo'?'Your photo collection is empty':'No matching records'),el('p','',!search&&page==='Photo'?'Choose Add pictures to preview your first photo.':'Try a different title or select another collection.'));if(search){const clear=el('button','secondaryBtn','Clear search');clear.onclick=()=>{$('query').value='';recordsView();$('query').focus()};empty.append(clear)}out.append(empty);return}
+ const wrap=el('div',layout==='index'?'rows':'cards');
+ if(layout==='index'){const h=el('div','colhead');h.setAttribute('aria-hidden','true');h.append(el('span','','Record'),el('span','type','Type'),el('span','date','Updated'),el('span','arrow',''));wrap.append(h)}
+ visible.forEach(r=>{const b=el('button',layout==='index'?'row':'card');b.setAttribute('aria-label','Open '+r.name);b.onclick=()=>detail(r);
+ if(layout==='index'){const n=el('span','rowname');n.append(tile(r),el('strong','',r.name));b.append(n,el('span','type',r.type),el('span','date',r.date),el('span','arrow','↗'))}
+ else{const top=el('span','cardtop');top.append(tile(r),el('span','tag',r.type));const body=el('span');body.append(el('strong','',r.name),el('span','recdate',r.detail));b.append(top,body)}wrap.append(b)});out.append(wrap)
+}
+function render(){resetNav();document.querySelectorAll('[data-page]').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});const library=navPages.includes(page);
+ const title=page==='All'?(layout==='index'?'Your index':'Your cabinet'):types[page]?.plural||({chat:'Private chat',backup:'Backup & restore'})[page];$('title').replaceChildren(document.createTextNode(title),el('span','','.'));
+ $('sub').textContent=library?(page==='All'?records.length+' records · '+Object.keys(types).length+' collections':records.filter(r=>r.type===page).length+' records'):page==='chat'?'A fictional conversation between two vault users.':'Preview backing up and recovering the sample vault.';
+ $('sectitle').textContent=page==='All'?'All records':'Records';$('feature').hidden=!(page==='All'&&layout==='cabinet');$('main').classList.toggle('index-mode',layout==='index'||page!=='All');$('library').hidden=!library;$('other').hidden=library;$('add').hidden=!library;$('add').textContent=page==='Photo'?'＋ Add pictures':'＋ Add item';
+ $('index').setAttribute('aria-pressed',String(layout==='index'));$('cabinet').setAttribute('aria-pressed',String(layout==='cabinet'));
+ if(library)recordsView();else otherPage()
+}
+function modal(kind,title){$('dialogKind').textContent=kind;$('dialogTitle').textContent=title;$('dialogBody').replaceChildren();$('dialog').showModal();$('dialogTitle').focus()}
+function detail(r){modal(r.type,r.name);if(r.photo)$('dialogBody').append(pictureElement(r.photo,'detailPicture'));r.fields.forEach(([k,v])=>{const line=el('div','field');line.append(el('small','',k),el('span','',v));$('dialogBody').append(line)})}
+function otherPage(){const o=$('other');o.replaceChildren();
+ if(page==='chat'){location.assign('./guest-chat.html');return;}
+ const grid=el('div','othergrid');function panel(tag,title,copy,action,cb,disabled=false){const p=el('article','panel');const b=el('button','secondaryBtn',action);b.disabled=disabled;b.onclick=cb;p.append(el('span','over',tag),el('h2','',title),el('p','',copy),b);grid.append(p)}
+ panel('Cloud copy','Google Drive',backed?'Demo backup ready. '+records.length+' sample records in this preview.':'See how an encrypted backup would appear in your own Drive.','Simulate backup',()=>{backed=true;restored=false;otherPage()});
+ panel('Recovery','Restore vault',restored?'The sample recovery flow is complete.':'Walk through restoring a sample backup on a second device.',restored?'Restore preview complete':'Preview restore',()=>{modal('Recovery','Restore sample vault?');const b=el('button','solid','Complete demo restore');b.onclick=()=>{restored=true;$('dialog').close();otherPage()};$('dialogBody').append(el('p','quiet','The backup and recovery key are simulated for this walkthrough.'),b)},!backed||restored);
+ o.append(grid)
+}
+$('shell').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b)selectPage(b.dataset.page)});
+$('menu').onclick=()=>{const open=$('side').classList.toggle('open');$('menu').setAttribute('aria-expanded',String(open))};
+const sessionLimit = 2 * 60 * 60 * 1000;
+const warningLead = 5 * 60 * 1000;
+let session = null;
+let expiryTimer;
+
+function lockVault(reason) {
+  clearTimeout(expiryTimer);
+  session = null;
+  locked = true;
+  $('shell').hidden = true;
+  if ($('dialog').open) $('dialog').close();
+  $('dialogBody').replaceChildren();
+  $('dialogTitle').textContent = '';
+  $('query').value = '';
+  $('results').replaceChildren();
+  $('other').replaceChildren();
+  $('locked').hidden = false;
+  $('lock').hidden = true;
+  $('menu').hidden = true;
+  $('side').classList.remove('open');
+  $('menu').setAttribute('aria-expanded','false');
+  $('sessionLabel').textContent = 'Design preview';
+  $('lockReason').textContent = reason;
+  $('phrase').value = '';
+  $('phrase').removeAttribute('aria-invalid');
+  $('phraseError').textContent = '';
+  if (!document.hidden) $('phrase').focus({preventScroll:true});
+}
+
+function remainingTime() {
+  const now = Date.now();
+  if (now < session.lastCheck) return 0;
+  session.lastCheck = now;
+  return Math.min(session.wallEnd - now, session.monotonicEnd - performance.now());
+}
+
+function checkSession() {
+  if (locked) return false;
+  const remaining = remainingTime();
+  if (remaining <= 0) {
+    lockVault('Your two-hour session ended. Unlock again to continue.');
+    return false;
+  }
+  if (remaining <= warningLead) $('sessionLabel').textContent = 'Locks in '+Math.ceil(remaining/60000)+' min';
+  return true;
+}
+
+function scheduleCheck() {
+  if (!checkSession()) return;
+  const remaining = remainingTime();
+  const next = remaining > warningLead ? remaining - warningLead : Math.min(60000, remaining);
+  clearTimeout(expiryTimer);
+  expiryTimer = setTimeout(scheduleCheck, Math.max(1, next));
+}
+
+$('lock').onclick = () => lockVault('You locked this vault.');
+$('demoUnlock').onsubmit = event => {
+  event.preventDefault();
+  if ($('phrase').value !== 'folio-demo') {
+    $('phraseError').textContent = 'Enter the sample phrase shown above.';
+    $('phrase').setAttribute('aria-invalid','true');
+    $('phrase').focus();
+    return;
+  }
+  $('phrase').value='';
+  const now = Date.now();
+  session = {wallEnd: now+sessionLimit, monotonicEnd:performance.now()+sessionLimit, lastCheck:now};
+  locked = false;
+  $('shell').hidden = false;
+  $('locked').hidden = true;
+  $('lock').hidden = false;
+  $('menu').hidden = false;
+  $('sessionLabel').textContent = 'Locks at '+new Date(session.wallEnd).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
+  selectPage('All');
+  $('main').focus();
+  scheduleCheck();
+};
+
+function resumeVisiblePage() {
+  if (document.hidden) {
+    document.documentElement.classList.add('covered');
+    return;
+  }
+  scheduleCheck();
+  document.documentElement.classList.remove('covered');
+}
+document.addEventListener('visibilitychange',resumeVisiblePage);
+window.addEventListener('focus',resumeVisiblePage);
+window.addEventListener('pageshow',resumeVisiblePage);
+window.addEventListener('pagehide',()=>{
+  document.documentElement.classList.add('covered');
+  lockVault('Unlock the vault to continue.');
+});
+// A suspended timer may still be queued when input arrives after the deadline.
+for (const eventType of ['pointerdown','click','keydown','input','change','submit','wheel']) {
+  window.addEventListener(eventType,event=>{
+    if (!locked && !checkSession()) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  },{capture:true,passive:false});
+}
+$('openPin').onclick=()=>detail(records.find(r=>!r.photo&&r.name==='North Market'));
+$('add').onclick=()=>{if(page==='Photo')return pickPictures('Photo');modal('New record','Add an item');$('dialogBody').append($('addTemplate').content.cloneNode(true));const select=$('newType');select.value=types[page]?page:'Receipt';$('startPictures').onclick=()=>pickPictures(page==='Receipt'?'Receipt':'Photo');
+ function choices(){$('newSample').replaceChildren();extra[select.value].forEach(s=>{const opt=el('option','',s);opt.disabled=records.some(r=>r.name===s);$('newSample').append(opt)});const next=[...$('newSample').options].find(o=>!o.disabled);if(next)next.selected=true;$('addConfirm').disabled=!next}
+ choices();select.onchange=choices;$('addConfirm').onclick=()=>{const name=$('newSample').value;if(records.some(r=>r.name===name))return;records.unshift({name,type:select.value,date:'Just now',detail:'Added in this preview',fields:[['Collection',types[select.value].plural],['Details','Fictional sample record for this design walkthrough.']]});$('dialog').close();selectPage('All')}};
+$('close').onclick=()=>$('dialog').close();
+if(!('closedBy' in HTMLDialogElement.prototype))$('dialog').addEventListener('click',e=>{if(e.target!==$('dialog'))return;const r=$('dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('dialog').close()});
+$('query').oninput=recordsView;
+for(const mode of ['cabinet','index'])$(mode).onclick=()=>{layout=mode;render()};
+resumeVisiblePage();</script></body></html>

@@ -1,4 +1,11 @@
 project_id = "folio-vault"
+[auth]
+enable_signup = false
+enable_anonymous_sign_ins = false
+
+[auth.email]
+enable_confirmations = true
+
 [functions.username-login]
 verify_jwt = false
 

@@ -1,6 +1,6 @@
 # Folio
 
-The encrypted device vault is available for private beta testing on Cloudflare Pages. The release notes cover quotas, backup recovery, security checks and the guest chat assessment. [Open Folio](https://folio-vault-pikalino.pages.dev/) · [Private beta release notes](RELEASE.md)
+The encrypted device vault uses owner-issued setup links on Cloudflare Pages. The owner can invite a friend or reset account access with the [Windows link tool](New-FolioLink.cmd). The release notes cover quotas, backup recovery, security checks and the guest chat assessment. [Open Folio](https://folio-vault-pikalino.pages.dev/) · [Private beta release notes](RELEASE.md)
 
 ## GitHub Pages design pilot
 

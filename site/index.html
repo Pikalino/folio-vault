@@ -6,7 +6,6 @@
 </head><body>
 <header><span class="appTitle">Хувийн сан</span></header>
 <main id="welcome"><section class="account" aria-label="Бүртгэл"><div class="accountInner">
-<div class="toggle" aria-label="Бүртгэлийн сонголт"><button id="signIn" aria-pressed="true">Нэвтрэх</button><button id="signUp" aria-pressed="false">Бүртгүүлэх</button></div>
 <h1 id="heading">Нэвтрэх</h1><p id="intro" class="muted"></p>
 <form id="accountForm">
 <label for="identifier" id="identifierLabel">Хэрэглэгчийн нэр эсвэл имэйл</label>
@@ -17,6 +16,7 @@
 <div id="signed" hidden><p id="identity"></p><button id="signOut" class="secondary">Гарах</button></div>
 <button type="button" class="textButton" id="forgetHandle" hidden>Энэ төхөөрөмжид хадгалсан нэрийг арилгах</button>
 <details id="profile" hidden><summary id="profileTitle">Нэвтрэх нэр тохируулах</summary><form id="handleForm"><label for="handle">Хэрэглэгчийн нэр</label><input id="handle" autocapitalize="none" spellcheck="false" maxlength="32" required><p class="hint">3–32 тэмдэгт оруулна уу. Монгол, латин үсэг, тоо болон доогуур зураас ашиглаж болно.</p><p id="nameScope" class="hint"></p><button class="secondary">Нэр хадгалах</button></form></details>
+<p id="inviteHelp" class="hint">Шинээр бүртгүүлэх бол админаас хувийн урилга авна уу.</p>
 <p class="notice" id="status" role="status"></p>
 </div></section></main>
 <section class="workspace" id="cabinet" hidden aria-labelledby="cabTitle"><h2 id="cabTitle">Миний сан</h2><p class="notice" id="vaultStatus" role="status"></p>

@@ -1,10 +1,10 @@
 # Folio private beta
 
-Open [Folio on Cloudflare Pages](https://folio-vault-pikalino.pages.dev/). Sign in with the same browser that requested the email. Choose a separate vault passphrase and save the displayed recovery code somewhere separate from the encrypted backup. Use fictional content while the independent security review is pending.
+Open [Folio on Cloudflare Pages](https://folio-vault-pikalino.pages.dev/). Sign in with an email and account password, or a configured username. Signup confirmation and password recovery links open in the browser where they were requested. Choose a separate vault passphrase and save the displayed recovery code somewhere separate from the encrypted backup. Use fictional content while the independent security review is pending.
 
 ## What gets stored
 
-Supabase verifies the email address. The browser keeps the account access token in tab memory. A short-lived PKCE verifier is stored on this origin to complete email sign-in across tabs. The production callback is exactly `https://folio-vault-pikalino.pages.dev`. Supabase matches the saved address without a trailing slash. The existing GitHub Pages callback serves the design pilot.
+Supabase verifies the email address. The browser keeps the account access token in tab memory. Signup and recovery temporarily store a PKCE verifier on this origin. A device username is opt-in and remembers the username and email in local storage. A password always goes to Supabase for verification. Use the forget-name control to clear the saved pair. The production callback is exactly `https://folio-vault-pikalino.pages.dev`. Supabase matches the saved address without a trailing slash. The existing GitHub Pages callback serves the design pilot.
 
 The vault holds notes, receipts, contacts, logins and pictures. Each verified account has a separate IndexedDB entry in this browser profile. Email access alone cannot decrypt it. Each encrypted item collection uses a random AES-256-GCM key. Compact JWE wraps that key separately with the vault passphrase (PBES2-HS512+A256KW, 250,000 iterations and a fresh salt) and with a random 256-bit recovery secret. The authenticated headers identify the format, account, vault and purpose. The encrypted collection binds both key wrappers. Browser code uses the vendored, integrity-checked jose package. An unlocked or compromised device or compromised site delivery can expose the contents.
 
@@ -32,4 +32,16 @@ Cloudflare's SQLite Durable Objects have a Free plan with request and compute ce
 
 ## Release checks
 
-Run `node --test tests/vault.test.mjs` for crypto, integrity and limits. Run `node tests/cabinet.cjs` and `node tests/pilot.cjs` with Playwright Core and Edge available. The browser fixtures exercise the public callback shape without sending email. Check the deployed HTML, script MIME types, CSP, no-store, frame protections, public email redirect and absence of demo routes over HTTPS. Complete a real-device email, synthetic photo, backup and restore rehearsal and an independent security review before trusting real secrets.
+Run `node --test tests/vault.test.mjs tests/username.test.mjs` for crypto, integrity and limits. Run `node tests/cabinet.cjs`, `node tests/accounts.cjs` and `node tests/pilot.cjs` with Playwright Core and Edge available. The browser fixtures exercise the public callback shape without sending email. Check the deployed HTML, script MIME types, CSP, no-store, frame protections, public email redirect and absence of demo routes over HTTPS. Complete a real-device email, synthetic photo, backup and restore rehearsal and an independent security review before trusting real secrets.
+## Нэвтрэх нэр ба имэйл
+
+Шуудангийн холбоос зөвхөн анх бүртгүүлэх болон нууц үг сэргээхэд хэрэгтэй. Өдөр тутам имэйл, нууц үгээр нэвтэрнэ. Бүртгэлийн нууц үг солигдоход сангийн нууц хэллэг өөрчлөгдөхгүй. Хуучин бүртгэл нууц үггүй бол «Нууц үгээ мартсан уу?» сонголтыг ашиглана.
+
+Хэрэглэгч нэвтэрсний дараа энэ хөтөч дээр ашиглах нэрээ сонгож болно. Ингэхэд зөвхөн нэр, имэйл хадгалагдана. Нийтийн төхөөрөмж дээр энэ сонголтыг алгасах эсвэл хадгалсан нэрээ арилгах боломжтой.
+
+Бүх төхөөрөмжид ижил нэр ашиглахын тулд төслийн админ дараах өөрчлөлтийг Folio төсөлд хийнэ.
+
+1. `supabase/migrations/202612040001_username.sql` шилжүүлгийг хэрэглэнэ. Хэрэглэгч өөртөө нэр онооно. Нэрээс имэйл олох функцийг зөвхөн сервер дуудаж чадна.
+2. `supabase/functions/username-login/` функцийг `supabase/config.toml` дахь JWT тохиргоогоор байршуулна. Нэвтрэхийн өмнө дуудагддаг тул нууц үгийг Supabase Auth шалгана. Түлхүүрүүд зөвхөн серверийн орчинд байна. Таван минутад нийт 120, нэрийн хэшээр хуваасан бүлэг бүрд 12 хүртэл оролдлого зөвшөөрнө. Функц бэлэн болмогц сайт бүх төхөөрөмжийн нэрийг дэмжинэ. Өмнө нь тухайн хөтөч дээр хадгалсан нэр тэр хөтөч дээрээ давуу үйлчилнэ.
+3. Supabase Auth-ийн бүртгэл баталгаажуулах болон нууц үг сэргээх имэйлийн гарчиг, загварыг `supabase/config.toml`, `supabase/templates/`-аас тохируулна. Хуучин туршилтын сайтын холбоосыг хадгална.
+4. Хоёр тусдаа хөтчөөр туршина. Нэгэнд нь нэр сонгоод нөгөөд нь нэр, нууц үгээр нэвтэрнэ. Буруу нууц үгээр татгалзах, Монгол гарчигтай сэргээх имэйл ирэх, сэргээсний дараа сан тусдаа нууц хэллэг шаардахыг шалгана.

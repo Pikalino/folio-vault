@@ -15,3 +15,9 @@ body:has(#signed:not([hidden])) aside{margin:.5rem 0 1rem}
 #record{border-top:1px solid var(--line);padding-top:1rem}h3{margin:.4rem 0}
 textarea,select{font:inherit;padding:.7rem;border:1px solid #aeb3a1;border-radius:6px;background:#fffefb;color:var(--ink)}
 #record .primary{margin:0}#vaultStatus:empty{display:none}
+.appTitle{font-weight:650;font-size:1.1rem}#welcome{display:block;max-width:32rem;padding:clamp(1.5rem,5vw,4rem) 1.25rem}
+#heading{font-size:clamp(2.2rem,6vw,3rem);letter-spacing:-.02em}
+#passwordRow{display:grid;gap:.5rem}.passwordField{display:flex;align-items:center;background:#fffefb;border:1px solid #aeb3a1;border-radius:6px}.passwordField input{border:0;background:transparent}.passwordField button,.textButton{border:0;background:transparent;color:var(--blue);padding:.65rem;font:inherit}
+.textButton{margin-top:.4rem;padding-left:0;text-decoration:underline}#profile{margin-top:1rem}#profile summary{cursor:pointer}#handleForm{padding-top:.6rem}
+.picker{position:relative;display:flex;align-items:center;gap:.5rem;border:1px solid var(--line);border-radius:6px;padding:.65rem;cursor:pointer;min-width:0}.picker input{opacity:0;position:absolute;inset:0;cursor:pointer}.picker:focus-within{outline:2px solid var(--blue)}.fileName{color:var(--muted);font-weight:400;overflow-wrap:anywhere}
+body:has(#signed:not([hidden])) #heading{display:none}#signed{flex-wrap:wrap}#status:empty{display:none}
